@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الإملاء والترقيم في الكتابة العربية</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1a3d2b;
+    --green-mid: #2d6a4f;
+    --green-light: #40916c;
+    --gold: #c9a84c;
+    --gold-light: #e8c87e;
+    --gold-pale: #f5e6c0;
+    --cream: #fdf8ee;
+    --cream-dark: #f0e8d0;
+    --text-dark: #1c1a14;
+    --text-mid: #3d3520;
+    --text-light: #6b5e3e;
+    --border: #c9a84c55;
+    --sidebar-w: 320px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, #0f2619 40%, #1a3d2b 100%);
+    color: var(--gold-light);
+    padding: 0;
+    position: fixed;
+    top: 0; right: 0; left: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .header-inner {
+    max-width: 100%;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+  }
+
+  .header-subtitle {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.9rem;
+    color: var(--gold-pale);
+    opacity: 0.8;
+    margin-top: 3px;
+  }
+
+  .header-ornament {
+    font-size: 2rem;
+    color: var(--gold);
+    opacity: 0.7;
+    font-family: 'Amiri', serif;
+  }
+
+  .toggle-btn {
+    display: none;
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.2rem;
+  }
+
+  /* ===== LAYOUT ===== */
+  .layout {
+    display: flex;
+    padding-top: 80px;
+    min-height: 100vh;
+  }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: linear-gradient(180deg, var(--green-dark) 0%, #162e20 100%);
+    position: fixed;
+    top: 80px;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    z-index: 90;
+    border-left: 2px solid var(--gold);
+    box-shadow: -4px 0 20px rgba(0,0,0,0.2);
+  }
+
+  .sidebar::-webkit-scrollbar { width: 5px; }
+  .sidebar::-webkit-scrollbar-track { background: var(--green-dark); }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  .sidebar-header {
+    padding: 20px 20px 14px;
+    border-bottom: 1px solid var(--gold);
+    text-align: center;
+  }
+
+  .sidebar-header-text {
+    font-family: 'Amiri', serif;
+    color: var(--gold-light);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .nav-section {
+    padding: 8px 0;
+  }
+
+  .nav-chapter {
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .nav-chapter-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--gold-light);
+    padding: 12px 18px;
+    text-align: right;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: background 0.2s;
+    line-height: 1.5;
+  }
+
+  .nav-chapter-btn:hover, .nav-chapter-btn.active {
+    background: rgba(201,168,76,0.12);
+    color: var(--gold);
+  }
+
+  .nav-chapter-btn .arrow {
+    font-size: 0.7rem;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  .nav-chapter-btn.open .arrow { transform: rotate(90deg); }
+
+  .nav-sub {
+    display: none;
+    background: rgba(0,0,0,0.25);
+  }
+
+  .nav-sub.open { display: block; }
+
+  .nav-sub a {
+    display: block;
+    color: var(--gold-pale);
+    padding: 8px 35px;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    border-right: 3px solid transparent;
+    line-height: 1.5;
+  }
+
+  .nav-sub a:hover {
+    color: var(--gold-light);
+    border-right-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+    padding-right: 42px;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .main {
+    margin-right: var(--sidebar-w);
+    flex: 1;
+    padding: 40px 60px 80px;
+    max-width: calc(100% - var(--sidebar-w));
+  }
+
+  /* ===== SECTIONS ===== */
+  .content-section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .content-section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== COVER PAGE ===== */
+  .cover {
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .cover-ornament {
+    font-family: 'Amiri', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .cover-frame {
+    border: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 60px 50px;
+    max-width: 650px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #fffdf5, var(--cream-dark));
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12), inset 0 0 0 1px rgba(201,168,76,0.3);
+    position: relative;
+  }
+
+  .cover-frame::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .cover-basmalah {
+    font-family: 'Amiri', serif;
+    font-size: 1.8rem;
+    color: var(--green-dark);
+    margin-bottom: 40px;
+    font-weight: 700;
+  }
+
+  .cover-main-title {
+    font-family: 'Amiri', serif;
+    font-size: 3rem;
+    color: var(--green-dark);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+
+  .cover-sub-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.6rem;
+    color: var(--text-mid);
+    margin-bottom: 40px;
+  }
+
+  .cover-divider {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 25px auto;
+  }
+
+  .cover-author-label {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 6px;
+  }
+
+  .cover-author {
+    font-family: 'Amiri', serif;
+    font-size: 1.8rem;
+    color: var(--green-dark);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .cover-role {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 30px;
+  }
+
+  .cover-preparer {
+    background: var(--green-dark);
+    color: var(--gold-light);
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    display: inline-block;
+    margin-top: 10px;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 40px;
+    text-align: right;
+  }
+
+  .toc-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: right;
+  }
+
+  .toc-item:hover {
+    background: var(--green-dark);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(26,61,43,0.2);
+  }
+
+  .toc-item:hover .toc-item-num { color: var(--gold); }
+  .toc-item:hover .toc-item-title { color: var(--gold-light); }
+  .toc-item:hover .toc-item-page { color: var(--gold-pale); }
+
+  .toc-item-num {
+    font-family: 'Amiri', serif;
+    font-size: 0.8rem;
+    color: var(--green-mid);
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+
+  .toc-item-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.4;
+  }
+
+  .toc-item-page {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  /* ===== CHAPTER STYLES ===== */
+  .chapter-header {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--gold);
+    position: relative;
+  }
+
+  .chapter-num {
+    font-family: 'Amiri', serif;
+    font-size: 0.9rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .chapter-title {
+    font-family: 'Amiri', serif;
+    font-size: 2.4rem;
+    color: var(--green-dark);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .chapter-desc {
+    font-size: 1rem;
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.6rem;
+    color: var(--green-dark);
+    font-weight: 700;
+    margin: 40px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .section-title::before {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    right: 0;
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .subsection-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.25rem;
+    color: var(--green-mid);
+    font-weight: 700;
+    margin: 28px 0 12px;
+  }
+
+  .sub-sub-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.05rem;
+    color: var(--green-dark);
+    font-weight: 700;
+    margin: 20px 0 10px;
+  }
+
+  p {
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+    text-align: justify;
+  }
+
+  .rule-box {
+    background: linear-gradient(135deg, #f8f3e8, var(--cream-dark));
+    border: 1px solid var(--gold);
+    border-right: 5px solid var(--green-dark);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin: 20px 0;
+    position: relative;
+  }
+
+  .rule-box::before {
+    content: '◈';
+    position: absolute;
+    top: -12px;
+    right: 18px;
+    background: var(--cream);
+    color: var(--gold);
+    font-size: 1.2rem;
+    padding: 0 6px;
+  }
+
+  .rule-box p { margin-bottom: 8px; font-size: 1rem; }
+  .rule-box p:last-child { margin-bottom: 0; }
+
+  .example-line {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 18px;
+    margin: 8px 0;
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+  }
+
+  .examples-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .ex-word {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-family: 'Amiri', serif;
+    font-size: 1.05rem;
+    color: var(--green-dark);
+    white-space: nowrap;
+  }
+
+  .numbered-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+  }
+
+  .numbered-list li {
+    padding: 10px 45px 10px 0;
+    border-bottom: 1px dashed rgba(201,168,76,0.3);
+    font-size: 1rem;
+    line-height: 1.8;
+    position: relative;
+  }
+
+  .numbered-list li::before {
+    position: absolute;
+    right: 0;
+    top: 10px;
+    background: var(--green-dark);
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-family: 'Amiri', serif;
+  }
+
+  .numbered-list li:nth-child(1)::before { content: '١'; }
+  .numbered-list li:nth-child(2)::before { content: '٢'; }
+  .numbered-list li:nth-child(3)::before { content: '٣'; }
+  .numbered-list li:nth-child(4)::before { content: '٤'; }
+  .numbered-list li:nth-child(5)::before { content: '٥'; }
+  .numbered-list li:nth-child(6)::before { content: '٦'; }
+  .numbered-list li:nth-child(7)::before { content: '٧'; }
+  .numbered-list li:nth-child(8)::before { content: '٨'; }
+  .numbered-list li:nth-child(9)::before { content: '٩'; }
+  .numbered-list li:nth-child(10)::before { content: '١٠'; }
+
+  .highlight-text {
+    background: linear-gradient(to left, rgba(201,168,76,0.15), transparent);
+    border-right: 3px solid var(--gold);
+    padding: 12px 16px 12px 0;
+    margin: 16px 0;
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--green-dark);
+  }
+
+  /* Table styles */
+  .table-wrapper {
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: 6px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    background: white;
+  }
+
+  table caption {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    padding: 12px;
+    caption-side: top;
+    background: var(--cream-dark);
+    border: 1px solid var(--border);
+    border-bottom: none;
+  }
+
+  th {
+    background: var(--green-dark);
+    color: var(--gold-light);
+    padding: 12px 16px;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    text-align: center;
+    border: 1px solid rgba(201,168,76,0.3);
+    font-size: 0.9rem;
+  }
+
+  td {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    text-align: center;
+    font-family: 'Amiri', serif;
+    font-size: 1rem;
+    color: var(--text-dark);
+    line-height: 1.7;
+  }
+
+  tr:nth-child(even) td { background: var(--cream); }
+  tr:hover td { background: rgba(201,168,76,0.08); }
+
+  /* Punctuation marks table */
+  .punct-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+
+  .punct-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .punct-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+  }
+
+  .punct-symbol {
+    font-family: 'Amiri', serif;
+    font-size: 2.5rem;
+    color: var(--green-dark);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .punct-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .punct-desc {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 30px;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    flex-wrap: wrap;
+  }
+
+  .breadcrumb span { color: var(--gold); }
+  .breadcrumb a { color: var(--green-mid); cursor: pointer; text-decoration: none; }
+  .breadcrumb a:hover { color: var(--gold); }
+
+  /* Tips/Notes */
+  .note-box {
+    background: rgba(45,106,79,0.06);
+    border: 1px solid rgba(45,106,79,0.3);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+
+  .note-box-title {
+    font-family: 'Amiri', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--green-mid);
+    margin-bottom: 8px;
+  }
+
+  .note-box p { font-size: 0.95rem; margin-bottom: 6px; }
+
+  /* Warning box */
+  .warn-box {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+
+  .alpha-list {
+    list-style: none; padding: 0; margin: 14px 0;
+  }
+
+  .alpha-list li {
+    padding: 8px 0;
+    padding-right: 30px;
+    position: relative;
+    font-size: 1rem;
+    line-height: 1.8;
+    border-bottom: 1px dotted rgba(201,168,76,0.3);
+  }
+
+  .alpha-list li:last-child { border-bottom: none; }
+
+  .alpha-list li .label {
+    position: absolute;
+    right: 0;
+    top: 8px;
+    background: var(--gold);
+    color: var(--green-dark);
+    font-size: 0.75rem;
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+
+  /* Footer */
+  .content-footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.85rem;
+  }
+
+  .nav-arrows {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    gap: 16px;
+  }
+
+  .nav-arrow-btn {
+    background: var(--green-dark);
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-arrow-btn:hover {
+    background: var(--gold);
+    color: var(--green-dark);
+  }
+
+  .nav-arrow-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    :root { --sidebar-w: 280px; }
+    .main { padding: 30px 24px 60px; }
+    .toc-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 700px) {
+    .sidebar {
+      transform: translateX(100%);
+      transition: transform 0.3s;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-right: 0; max-width: 100%; padding: 20px 16px 60px; }
+    .toggle-btn { display: block; }
+    .chapter-title { font-size: 1.8rem; }
+    .cover-main-title { font-size: 2.2rem; }
+    .cover-frame { padding: 30px 20px; }
+  }
+
+  .divider-ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin: 30px 0;
+    opacity: 0.6;
+  }
+
+  /* ===== VIDEO LINK ===== */
+  .video-link-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, #1a1a1a, #1e1e1e);
+    border: 1px solid rgba(255,0,0,0.35);
+    border-radius: 10px;
+    padding: 14px 20px;
+    margin: 22px 0;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.25s;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.18);
+    cursor: pointer;
+  }
+
+  .video-link-box:hover {
+    border-color: rgba(255,0,0,0.75);
+    box-shadow: 0 6px 22px rgba(255,0,0,0.15);
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #1f1f1f, #222);
+  }
+
+  .video-play-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: #ff0000;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 2px 8px rgba(255,0,0,0.4);
+    transition: transform 0.2s;
+  }
+
+  .video-link-box:hover .video-play-icon {
+    transform: scale(1.08);
+  }
+
+  .video-play-icon::after {
+    content: '▶';
+    color: white;
+    margin-right: -3px;
+  }
+
+  .video-info {
+    flex: 1;
+  }
+
+  .video-label {
+    font-size: 0.75rem;
+    color: #ff4444;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .video-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.05rem;
+    color: #f0f0f0;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .video-arrow {
+    flex-shrink: 0;
+    color: #666;
+    font-size: 1.1rem;
+    transition: color 0.2s;
+  }
+
+  .video-link-box:hover .video-arrow {
+    color: #ff4444;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="header-title">الإملاء والترقيم في الكتابة العربية</div>
+      <div class="header-subtitle">إعداد: جابر مشابط &nbsp;|&nbsp; استناداً إلى كتاب عبد العليم إبراهيم</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <span class="header-ornament">❧</span>
+      <button class="toggle-btn" id="toggleSidebar">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-header-text">📚 فهرس الكتاب</div>
+    </div>
+    <div class="nav-section">
+
+      <div class="nav-chapter">
+        <button class="nav-chapter-btn" onclick="showSection('cover'); setActive(this)">
+          ❋ الصفحة الرئيسية
+        </button>
+      </div>
+
+      <div class="nav-chapter">
+        <button class="nav-chapter-btn" onclick="showSection('intro'); setActive(this)">
+          ✦ تقديم الكتاب
+        </button>
+      </div>
+
+      <div class="nav-chapter">
+        <button class="nav-chapter-btn open active" onclick="toggleSub(this)">
+          <span>الباب الأول: الإملاء في المجال التربوي</span>
+          <span class="arrow">▶</span>
+        </button>
+        <div class="nav-sub open">
+          <a href="#" onclick="showSection('ch1-1');return false;">أهداف درس الإملاء</a>
+          <a href="#" onclick="showSection('ch1-2');return false;">منزلة الإملاء بين فروع اللغة</a>
+          <a href="#" onclick="showSection('ch1-3');return false;">عوامل التهجي الصحيح</a>
+          <a href="#" onclick="showSection('ch1-4');return false;">أنواع الإملاء</a>
+          <a href="#" onclick="showSection('ch1-5');return false;">أسباب الخطأ الإملائي</a>
+          <a href="#" onclick="showSection('ch1-6');return false;">تصحيح الإملاء</a>
+          <a href="#" onclick="showSection('ch1-7');return false;">أساليب التدريب الفردي</a>
+          <a href="#" onclick="showSection('ch1-8');return false;">توصيات للمدرسين</a>
+        </div>
+      </div>
+
+      <div class="nav-chapter">
+        <button class="nav-chapter-btn" onclick="toggleSub(this)">
+          <span>الباب الثاني: الهمزة</span>
+          <span class="arrow">▶</span>
+        </button>
+        <div class="nav-sub">
+          <a href="#" onclick="showSection('ch2-intro');return false;">تمهيد: الهمزة والألف اللينة</a>
+          <a href="#" onclick="showSection('ch2-1');return false;">الهمزة في أول الكلمة</a>
+          <a href="#" onclick="showSection('ch2-2');return false;">رسم الهمزة في أول الكلمة</a>
+          <a href="#" onclick="showSection('ch2-3');return false;">الهمزة في وسط الكلمة</a>
+          <a href="#" onclick="showSection('ch2-4');return false;">جدول أحوال الهمزة المتوسطة</a>
+          <a href="#" onclick="showSection('ch2-5');return false;">الهمزة في آخر الكلمة</a>
+          <a href="#" onclick="showSection('ch2-6');return false;">جدول أحوال الهمزة المتطرفة</a>
+          <a href="#" onclick="showSection('ch2-7');return false;">مفردات للتدريب على الهمزة</a>
+        </div>
+      </div>
+
+      <div class="nav-chapter">
+        <button class="nav-chapter-btn" onclick="toggleSub(this)">
+          <span>الباب الثالث: الألف اللينة</span>
+          <span class="arrow">▶</span>
+        </button>
+        <div class="nav-sub">
+          <a href="#" onclick="showSection('ch3-1');return false;">الألف اللينة: تعريفها وأقسامها</a>
+          <a href="#" onclick="showSection('ch3-2');return false;">الألف المتوسطة</a>
+          <a href="#" onclick="showSection('ch3-3');return false;">الألف المتطرفة في الأسماء والأفعال</a>
+          <a href="#" onclick="showSection('ch3-4');return false;">الألف المتطرفة في الحروف</a>
+        </div>
+      </div>
+
+      <div class="nav-chapter">
+        <button class="nav-chapter-btn" onclick="toggleSub(this)">
+          <span>الباب الرابع: الحروف المحذوفة</span>
+          <span class="arrow">▶</span>
+        </button>
+        <div class="nav-sub">
+          <a href="#" onclick="showSection('ch4-1');return false;">حذف الألف</a>
+          <a href="#" onclick="showSection('ch4-2');return false;">حذف ال - حذف الميم - حذف النون</a>
+          <a href="#" onclick="showSection('ch4-3');return false;">حذف الواو - حذف الياء</a>
+        </div>
+      </div>
+
+      <div class="nav-chapter">
+        <button class="nav-chapter-btn" onclick="toggleSub(this)">
+          <span>الباب الخامس: الحروف الزائدة</span>
+          <span class="arrow">▶</span>
+        </button>
+        <div class="nav-sub">
+          <a href="#" onclick="showSection('ch5-1');return false;">زيادة الألف</a>
+          <a href="#" onclick="showSection('ch5-2');return false;">زيادة الواو</a>
+        </div>
+      </div>
+
+      <div class="nav-chapter">
+        <button class="nav-chapter-btn" onclick="toggleSub(this)">
+          <span>الباب السادس: الوصل والفصل</span>
+          <span class="arrow">▶</span>
+        </button>
+        <div class="nav-sub">
+          <a href="#" onclick="showSection('ch6-1');return false;">قاعدة الوصل والفصل</a>
+          <a href="#" onclick="showSection('ch6-2');return false;">كي - لا - ما - من</a>
+        </div>
+      </div>
+
+      <div class="nav-chapter">
+        <button class="nav-chapter-btn" onclick="showSection('ch7');setActive(this)">
+          الباب السابع: هاء التأنيث وتاؤه
+        </button>
+      </div>
+
+      <div class="nav-chapter">
+        <button class="nav-chapter-btn" onclick="toggleSub(this)">
+          <span>الباب الثامن: علامات الترقيم</span>
+          <span class="arrow">▶</span>
+        </button>
+        <div class="nav-sub">
+          <a href="#" onclick="showSection('ch8-intro');return false;">تعريف الترقيم وأهميته</a>
+          <a href="#" onclick="showSection('ch8-1');return false;">الفاصلة والفاصلة المنقوطة</a>
+          <a href="#" onclick="showSection('ch8-2');return false;">النقطة والنقطتان</a>
+          <a href="#" onclick="showSection('ch8-3');return false;">الشرطة والقوسان</a>
+          <a href="#" onclick="showSection('ch8-4');return false;">علامات التنصيص والحذف والاستفهام والتأثر</a>
+          <a href="#" onclick="showSection('ch8-5');return false;">تدريبات على علامات الترقيم</a>
+        </div>
+      </div>
+
+      <div class="nav-chapter">
+        <button class="nav-chapter-btn" onclick="showSection('ch9');setActive(this)">
+          الباب التاسع: قواعد الإملاء على بساط البحث
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- COVER -->
+    <section class="content-section active" id="cover">
+      <div class="cover">
+        <span class="cover-ornament">✦ ✧ ✦</span>
+        <div class="cover-frame">
+          <div class="cover-basmalah">بسم الله الرحمن الرحيم</div>
+          <div class="cover-main-title">الإملاء والترقيم</div>
+          <div class="cover-sub-title">في الكتابة العربية</div>
+          <div class="cover-divider"></div>
+          <div class="cover-author-label">تأليف</div>
+          <div class="cover-author">عبد العليم إبراهيم</div>
+          <div class="cover-role">عميد تفتيش اللغة العربية<br>بوزارة التربية والتعليم سابقاً</div>
+          <div class="cover-divider"></div>
+          <div class="cover-preparer">إعداد وتنسيق: جابر مشابط</div>
+        </div>
+
+        <div style="margin-top:50px; text-align:right; max-width:650px; margin-right:auto; margin-left:auto;">
+          <div class="section-title">فهرس الأبواب</div>
+          <div class="toc-grid">
+            <div class="toc-item" onclick="showSection('intro')">
+              <div class="toc-item-num">تقديم</div>
+              <div class="toc-item-title">مقدمة الكتاب وأهدافه</div>
+              <div class="toc-item-page">ص ٣</div>
+            </div>
+            <div class="toc-item" onclick="showSection('ch1-1')">
+              <div class="toc-item-num">الباب الأول</div>
+              <div class="toc-item-title">الإملاء في المجال التربوي</div>
+              <div class="toc-item-page">ص ٧</div>
+            </div>
+            <div class="toc-item" onclick="showSection('ch2-intro')">
+              <div class="toc-item-num">الباب الثاني</div>
+              <div class="toc-item-title">الهمزة بأنواعها وأحوالها</div>
+              <div class="toc-item-page">ص ٣٧</div>
+            </div>
+            <div class="toc-item" onclick="showSection('ch3-1')">
+              <div class="toc-item-num">الباب الثالث</div>
+              <div class="toc-item-title">الألف اللينة</div>
+              <div class="toc-item-page">ص ٦٩</div>
+            </div>
+            <div class="toc-item" onclick="showSection('ch4-1')">
+              <div class="toc-item-num">الباب الرابع</div>
+              <div class="toc-item-title">الحروف التي تحذف من الكتابة</div>
+              <div class="toc-item-page">ص ٧٥</div>
+            </div>
+            <div class="toc-item" onclick="showSection('ch5-1')">
+              <div class="toc-item-num">الباب الخامس</div>
+              <div class="toc-item-title">الحروف التي تزاد في الكتابة</div>
+              <div class="toc-item-page">ص ٨١</div>
+            </div>
+            <div class="toc-item" onclick="showSection('ch6-1')">
+              <div class="toc-item-num">الباب السادس</div>
+              <div class="toc-item-title">ما يوصل وما يكتب منفصلاً</div>
+              <div class="toc-item-page">ص ٨٥</div>
+            </div>
+            <div class="toc-item" onclick="showSection('ch7')">
+              <div class="toc-item-num">الباب السابع</div>
+              <div class="toc-item-title">هاء التأنيث وتاؤه</div>
+              <div class="toc-item-page">ص ٩٣</div>
+            </div>
+            <div class="toc-item" onclick="showSection('ch8-intro')">
+              <div class="toc-item-num">الباب الثامن</div>
+              <div class="toc-item-title">علامات الترقيم</div>
+              <div class="toc-item-page">ص ٩٥</div>
+            </div>
+            <div class="toc-item" onclick="showSection('ch9')">
+              <div class="toc-item-num">الباب التاسع</div>
+              <div class="toc-item-title">قواعد الإملاء على بساط البحث</div>
+              <div class="toc-item-page">ص ١١٠</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="content-section" id="intro">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> تقديم</div>
+      <div class="chapter-header">
+        <span class="chapter-num">تقديم</span>
+        <h1 class="chapter-title">مقدمة الكتاب</h1>
+      </div>
+      <p>ليس الرسم الإملائي إلا تصويراً خطياً لأصوات الكلمات المنطوقة، يتيح للقارئ أن يعيد نطقها طبقاً لصورتها التي نُطقت بها. ولما كانت بعض الحروف في الكتابة العربية تخضع في رسمها إلى عوامل أخرى محررة من التزام الصورة النطقية، فقد جدّت الحاجة إلى وضع ضوابط عامة تنظم رسم الحروف في أوضاعها المختلفة، وهذه الضوابط هي التي نسميها قواعد الرسم الإملائي.</p>
+      <p>ومما يجدر التنويه به أن الإملاء العربي - إذا قيس بالإملاء في كثير من اللغات - يمتاز بأنه غالب الاطراد، قليل الشذوذ، سهل الفهم، محدود الصعوبات، مضبوط القواعد. وأن الحملة عليه، والشكوى منه، لا تقوم على أساس، وليست إلا صيحة من ادعاءات المتحجنين دائماً على العربية، في كل ما يتصل بها من آداب، وقواعد نحوية، وقواعد إملائية.</p>
+      <div class="rule-box">
+        <p>وهذا الكتيب يعرض القواعد الإملائية التي بحثها العلماء في أزمنة متعاقبة، ولكن لا يفوتنا هنا أن نشير إلى أن كثيراً من أحكام هذه القواعد لم يكن موضع اتفاق بين العلماء، بل تعددت فيه آراؤهم.</p>
+      </div>
+      <p>وقد فطن إلى هذه الناحية كثير من ذوي الغيرة على اللغة فحاولوا - محاسنين - أن يُيسّروا الأمر على الكتّاب بتهذيب تلك القواعد وتوحيدها، وخطت بعض الهيئات والمجامع اللغوية خطوات جادة في هذا السبيل، ولكن النتائج المنشودة لم تصل إليها الجهود المبذولة حتى الآن.</p>
+      <p>ومع هذه الصعوبات الراهنة فكّرت في وضع هذا الكتاب؛ فأنا أعتقد أن هذا الفرض الجليل لا ينهض به فرد عارف ولا أمة واحدة، لأنه يتصل بالتراث العربي المطبوع والذي يطبع، وهو تراث ضخم، تشترك الدول العربية في تداوله.</p>
+
+      <div class="section-title">أهداف التأليف</div>
+      <p>وقد توخيت في وضع هذا الكتيب عدة أمور، أهمها:</p>
+      <ul class="numbered-list">
+        <li><strong>تقي الخلافات</strong>، وذلك بالاقتصار على أسهل الصور وأكثرها تداولاً، وأدخلها في الاطراد، وذلك في المواضع التي تعددت فيها الآراء.</li>
+        <li><strong>أكثرت من الأمثلة</strong>؛ ليكون ذلك بمثابة تدريب وتمكين.</li>
+        <li><strong>بسطت في صور التقديم والتبويب</strong>، بحيث تستقل كل صورة من صور الهمزة بقاعدة متميزة.</li>
+        <li><strong>أعددت قواعد كل من الهمزة المتوسطة والهمزة المتطرفة في جداول خاصة</strong> بتنظم أنواعها مع التمثيل.</li>
+        <li><strong>لما كانت علامات الترقيم ركناً أساسياً من أركان الكتابة</strong>، خصصت لها الكتيب باباً خاصاً بالترقيم وعلاماته.</li>
+        <li><strong>رأيت زيادة الفائدة</strong> - أن أعرض في صدر هذا الكتاب معلومات من الحقائق والتجارب التعليمية التي تتصل بعلاج الإملاء في مجالات الإعداد والتدريب والتصحيح.</li>
+      </ul>
+    </section>
+
+    <!-- CHAPTER 1 SECTIONS -->
+    <section class="content-section" id="ch1-1">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> <a onclick="showSection('ch1-1')">الباب الأول</a><span>›</span> أهداف درس الإملاء</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الأول</span>
+        <h1 class="chapter-title">الإملاء في المجال التربوي</h1>
+        <p class="chapter-desc">أهداف درس الإملاء ومنزلته</p>
+      </div>
+      <p>لا جدال في أن تحديد الهدف لكل عمل يساعد على اختيار أنجح الوسائل الكفيلة بتحقيق الغاية من هذا العمل، في سرعة وسهولة. ومن أهداف درس الإملاء:</p>
+      <ul class="numbered-list">
+        <li><strong>تدريب التلاميذ على رسم الحروف والكلمات رسماً صحيحاً</strong> معالقاً للأصول الفنية التي تضبط نظم الكتابة أحرفاً وكلمات.</li>
+        <li><strong>تذليل الصعوبات الإملائية</strong> التي تحتاج إلى مزيد من العناية: كرسم الكلمات المهموزة، أو المختومة بألف لينة، أو الكلمات التي تتصل ببعض الحروف أصوات حروف أخرى، لا يميزها بينها التفخيم والترقيق ونحو ذلك.</li>
+        <li><strong>الإملاء فرع من فروع اللغة العربية</strong>، ولغة دقة وطائف، تدور حول الفهم والإفهام. ومن أهداف الإملاء أن يزيد في معلومات التلميذ بما تتضمنه القطعة من ألوان الخبرة وفنون الثقافة والمعرفة.</li>
+        <li><strong>ومن أهداف دروس الإملاء تجويد خط التلاميذ</strong>، وإذا بكّر المدرسون برعاية هذا الهدف، خفت مشكلات كثيرة ثقيلة، نشأت عن رداءة خطوط الطلاب الكبار والعاملين في الدواوين والمؤسسات.</li>
+        <li><strong>درس الإملاء يتكفل بتربية العين</strong> عن طريق الملاحظة والمحاكاة في الإملاء المنقول، وتربية الأذن بتعويد التلميذ حسن الاستماع، وجودة الإنصات، وتمييز الأصوات المتقاربة لبعض الحروف.</li>
+        <li><strong>وإذا اعتبرنا المهدف السابق «الفسيولوجية»</strong> من الأغراض التعليمية، فهناك أغراض أخرى تتصل بالنواحي الخلقية والذوقية: مثل تعويد التلميذ النظام والنظافة والتنسيق، والحرص على توفير مظاهر الجلال في الكتابة.</li>
+        <li><strong>ومن الأهداف اللغوية لدرس الإملاء</strong>: إمداد التلميذ بثروة من المفردات والعبارات التي تفيده في التعبير، حديثاً أو كتابة.</li>
+      </ul>
+    </section>
+
+    <section class="content-section" id="ch1-2">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الأول <span>›</span> منزلة الإملاء</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الأول</span>
+        <h1 class="chapter-title">منزلة الإملاء بين فروع اللغة</h1>
+      </div>
+      <ul class="numbered-list">
+        <li><strong>للإملاء منزلة عالية بين فروع اللغة</strong>؛ لأنه الوسيلة الأساسية إلى التعبير الكتابي، ولا غنى عن هذا التعبير؛ فهو الطريقة الصناعية التي اخترعها الإنسان في أطوار تمدنه ليترجم بها عمّا في نفسه.</li>
+        <li><strong>وإذا كانت القواعد النحوية والصرفية وسيلة إلى صحة الكتابة</strong>، من النواحي الإعرابية والاشتقاقية ونحوها، فإن الإملاء وسيلة إليها، من حيث الصورة الخطية.</li>
+        <li><strong>الإملاء فرع من فروع اللغة العربية</strong>، ولغة دقة وطائف، تدور حول الفهم والإفهام.</li>
+      </ul>
+      <div class="highlight-text">ونستطيع أن ندرك منزلة الإملاء بوضوح، إذا لاحظنا أن الخطأ الإملائي يشوّه الكتابة وقد يعوق فهم الجملة؛ كما أنه يدعو إلى احتقار الكاتب وازدرائه، مع أنه قد يعدّ له خطأً لغوياً من لون آخر.</div>
+      <p>أما بالإضافة إلى التلاميذ، في المراحل التعليمية الأولى، فالإملاء مقياس دقيق للمستوى التمييزي الذي وصلوا إليه، ونستطيع - في سهولة - أن نحكم على مستوى الطفل، بمجرد أن ننظر إلى كراسته التي يكتب فيها قطع الإملاء.</p>
+
+      <div class="section-title">عوامل التهجي الصحيح</div>
+      <p>يرتبط التهجي الصحيح بعوامل أساسية، بعضها عضوي، كاليد والعين والأذن، وبعضها فكري:</p>
+      <div class="sub-sub-title">أولاً: العامل العضوي - اليد</div>
+      <p>فهي العضو الذي يعتمد عليه في كتابة الكلمة ورسم أحرفها صحيحةً مرتبة. ولهذا ينبغي الإكثار من تدريب التلميذ تدريباً يدوياً على الكتابة، حتى تعتاد يده الكتابة؛ حتى تنشأ من الحركات العضلية الدقيقة طائفة من الحركات العضلية المتصلة بالأصابع.</p>
+      <div class="sub-sub-title">ثانياً: العين</div>
+      <p>فهي ترى الكلمات وتلاحظ أحرفها مرتبةً وفقاً لنطقها؛ وهي بهذا تساعد على رسم صورها الصحيحة في الذهن حين يريد كتابتها. ولكي تنتفع بهذا العامل الأساسي في تدريس الإملاء، يجب أن يُربط بين درسي القراءة والكتابة.</p>
+      <div class="sub-sub-title">ثالثاً: الأذن</div>
+      <p>فهي تسمع الكلمات وتميز مقاطع الأصوات وترتيبها، وهذا يساعد على تثبيت آثار الصور المكتوبة المرئية، والتدريب على سماع الأصوات وإدراك الفروق الدقيقة بين الحروف المتقاربة المخارج.</p>
+      <div class="sub-sub-title">رابعاً: العوامل الفكرية</div>
+      <p>التي يرتبط بها التهجي الصحيح، فتقوم على ما حصّله التلاميذ من المفردات اللغوية، في مجالات القراءة والتعبير، ومدى قدرتهم على فهم هذه المفردات، والتمييز بين معانيها، ومدى ملاءمتها لسياق الكلام.</p>
+    </section>
+
+    <section class="content-section" id="ch1-3">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الأول <span>›</span> أنواع الإملاء</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الأول</span>
+        <h1 class="chapter-title">أنواع الإملاء</h1>
+      </div>
+      <div class="section-title">أ - الإملاء المنقول</div>
+      <p>معناه أن ينقل التلميذ القطعة من كتاب أو سبورة أو بطاقة، بعد قراءتها وفهمها وتهجي بعض كلماتها شفوياً. وهذا النوع من الإملاء يلائم أطفال الصفين الأول والثاني الابتدائية، لأنه الوسيلة الطبيعية لتعليم هؤلاء الأطفال الكتابة؛ إذ يعتمد على الملاحظة والمحاكاة.</p>
+      <div class="section-title">ب - الإملاء المنظور</div>
+      <p>ومعناه أن تعرض القطعة على التلاميذ فيقرأونها ويفهمونها، ويهجي بعض كلماتها، ثم تُحجب عنهم، وتُملى عليهم بعد ذلك. وهذا النوع من الإملاء يلائم - بوجه عام - تلاميذ الصف الرابع من المرحلة الابتدائية، ويجوز امتداده إلى الصف الخامس، كما يجوز تطبيقه على تلاميذ الصفوف السابقة إذا كان مستواهم مرتفعاً.</p>
+      <div class="section-title">جـ - الإملاء الاستماعي</div>
+      <p>ومعناه أن يستمع التلاميذ إلى القطعة يقرأها المدرس، وبعد مناقشتهم في معناها، وتهجي الكلمات الصعبة لهم، يُملى عليهم. وهذا النوع من الإملاء يلائم تلاميذ الصفين الخامس والسادس من المرحلة الابتدائية وكذلك تلاميذ المرحلة الإعدادية وطلبة دور المعلمين والمعلمات.</p>
+      <div class="section-title">د - الإملاء الاختياري</div>
+      <p>والغرض منه تقدير مستوى التلميذ، وقياس قدرته ومدى تقدمه؛ ولهذا تُملى عليه القطعة بعد استماعه إليها وفهمها، دون مساعدة له في الهجاء. وهذا النوع من الإملاء يتبع مع التلاميذ في جميع الفصول، ولكن ينبغي أن يكون على فترات متقطعة؛ حتى تتسع الفرص للتدريب والتعليم.</p>
+    </section>
+
+    <section class="content-section" id="ch1-4">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الأول <span>›</span> أسباب الخطأ الإملائي</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الأول</span>
+        <h1 class="chapter-title">أسباب الخطأ الإملائي</h1>
+      </div>
+      <p>نذكر فيما يلي بعض هذه الأسباب؛ فلمل معرفتها ودراستها تهتدي المدرسين إلى أنجح الطرق التي تنفي اتباعها بالتلاميذ، وبالتأمل تلاحظ أن من هذه الأسباب ما يرجع إلى التلميذ، ومنها ما يرجع إلى قطعة الإملاء، ومنها ما يرجع إلى المدرس نفسه.</p>
+      <ul class="numbered-list">
+        <li><strong>ما يعود إلى التلميذ:</strong> ضعف مستواه، أو قلة مواظبته على الذهاب إلى المدرسة، أو ضآلة حظه من الذكاء، أو شرود فكره، وعدم قدرته على حصر ذهنه، وإرهاق سمعه حين الإملاء وخوفه وارتياكه من عوامل ضعفه في الكتابة.</li>
+        <li><strong>ما يعود إلى قطعة الإملاء:</strong> أن تكون القطعة أعلى من مستوى التلاميذ فكرةً أو أسلوباً، أو تكثر فيها الكلمات الصعبة التي تشذّ في رسمها عن القاعدة المقررة، أو تكون القطعة أطول مما يجب فيُضطر المدرس إلى الملل والإسراع في النطق.</li>
+        <li><strong>ما يعود إلى المدرس:</strong> أن يكون المدرس سريع النطق، أو خافت الصوت، أو غير معنيّ بالتفوض في الأساليب الفردية بالضعفاء والمبطئين، أو يكون في نقله قبل الاهتمام بتوضيح الحروف.</li>
+      </ul>
+      <div class="note-box">
+        <div class="note-box-title">ملاحظة مهمة</div>
+        <p>أما الأخطاء التي تقع في رسم الكلمات المهموزة أو المختومة بألف لينة، أو الكلمات التي يُحذف منها حرف، أو يُزاد فيها حرف، أو غير ذلك - فستأتي القواعد الإملائية في الأبواب الآتية من الكتاب.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="ch1-5">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الأول <span>›</span> تصحيح الإملاء</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الأول</span>
+        <h1 class="chapter-title">تصحيح الإملاء</h1>
+      </div>
+      <p>لهذا التصحيح طرق كثيرة، ولعل أحسنها ألا يلتزم المدرس واحدة منها بصفة دائمة، بل يتراوح بينها على حسب ما يراه من مستوى الفصل، أو مستوى القطعة، أو نوعية التلميذ. ومن هذه الطرق:</p>
+      <ul class="numbered-list">
+        <li><strong>أن يصحح المدرس كراسة كل تلميذ</strong> ويشتغل باقي التلاميذ بعمل آخر كالقراءة، فيرى التلميذ أمامه وجه الخطأ وسيعرف الصواب في أقرب وقت. وهذه طريقة جديدة، ولكن يؤخذ عليها أنها تُبعد التلاميذ عن العمل.</li>
+        <li><strong>أن يصحح المدرس الكراسات خارج الفصل</strong>، ويكتب لهم الصواب، على أن يكلفهم تكرار الكلمات التي أخطأوا فيها.</li>
+        <li><strong>أن يعرض المدرس على التلاميذ نموذجاً للقطعة</strong>، ويطالب التلاميذ بأن يصحح كل منهم خطأه، بالرجوع إلى هذا النموذج. وهذه الطريقة الجيدة تنمو التلاميذ دقة الملاحظة والثقة بأنفسهم، والشجاعة في الاعتراف بالخطأ.</li>
+        <li><strong>أن يتبادل التلاميذ الكراسات بطريقة منظمة</strong>، فيصحح كل منهم كراسة أحد زملائه، فيهم في هذه الطريقة أن التلميذ قد يمر بالخطأ متعمداً؛ حتى لا يظهر ضعف زميله أمام زملائه.</li>
+      </ul>
+    </section>
+
+    <section class="content-section" id="ch1-6">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الأول <span>›</span> التدريب الفردي</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الأول</span>
+        <h1 class="chapter-title">أساليب التدريب الفردي</h1>
+      </div>
+      <p>تتبع الطرق السابقة في التدريب الجمعي الذي يشمل جميع تلاميذ الفصل، ويحسن أن يسير جنب هذا التدريب الجمعي فردي لتدريب التلاميذ الضعاف والمبطئين في الكتابة، أو الذين تكثر أخطاؤهم في كلمات معينة. وهؤلاء جميعاً يُحسن أخذهم بأنواع من التدريبات الفردية لعلاج ضعفهم. ومن طرق هذه التدريبات:</p>
+      <div class="subsection-title">١ - طريقة الجمع</div>
+      <p>وأساسها غريزة الجمع والاقتناء. وطريقتها تكليف التلميذ أن يجمع من كتاب القراءة أو غيره كلمات ذات نظام معين، ويكتبها في بطاقات خاصة، مثل: كلمات تكتب بلامين، أو كلمات تنتهي بتاء مربوطة، أو تاء مفتوحة، وهكذا حتى تستوفي هذه البطاقات القواعد المشهورة في الهجاء.</p>
+      <div class="subsection-title">٢ - البطاقات الهجائية</div>
+      <p>وهي من وسائل التدريب الفردي، وطريقتها أن تُعدّ بطاقات يكتب في كل منها مجموعة من الكلمات التي تخضع كلها لقاعدة إملائية معينة، مثل: بطاقات تشتمل على كلمات تكتب بهمزة تنتهي على السطر، أو على ألف، أو واو أو ياء.</p>
+    </section>
+
+    <section class="content-section" id="ch1-7">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الأول <span>›</span> توصيات للمدرسين</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الأول</span>
+        <h1 class="chapter-title">توصيات للمدرسين في ضوء المناهج الحالية</h1>
+      </div>
+      <div class="section-title">أ - في المرحلة الابتدائية</div>
+      <div class="subsection-title">الصف الأول</div>
+      <ul class="numbered-list">
+        <li>ينبغي أن يلاحظ المدرسون أن توزيع خطة اللغة العربية لا يراعي فيه تخصيص حصص محددة للكتابة في الصفين الأول والثاني، بل جميع حصص الكتابة مرتبطة بالقراءة وهذا أمر طبيعي.</li>
+        <li>يجب ألا يؤخذ الطفل بالتدريب على الكتابة في الجزء الأول من العام الدراسي؛ لأن الكتابة تتطلب مهارات عدة، وألواناً من الاستعداد النفسي والعضلي والعقلي.</li>
+        <li>ينبغي أن يلاحظ المدرسون التدريبات التي تشتمل عليها الكتب المقررة للقراءة، وأن هذه التدريبات تخدم أهداف الدروس وتنمي مهاراتها بصورة متدرجة.</li>
+        <li>يجدر بالمدرس - بعد أن يطمئن إلى تلاميذه - أن يعرض عليهم تدريبات أخرى ممتعة ومنوعة.</li>
+        <li>الحروف التي تختلف صورها باختلاف موقعها من الكلمة، مثل العين في الكلمات: عادل وسعاد وسمع، قد راعى الكتاب المقرر للقراءة عرضها بصورة واحدة، هي صورتها في أول الكلمة.</li>
+      </ul>
+
+      <div class="subsection-title">الصف الثاني</div>
+      <p>الصعوبات الإملائية الجديدة التي تبرز في منهج هذا الصف، تدور حول اللام الشمسية والقمرية، والأحرف المشددة، والتنوين مع الحركات الثلاث، والتاء المربوطة والمفتوحة.</p>
+
+      <div class="subsection-title">الصف الثالث</div>
+      <p>لم يضف منهج هذا الصف شيئاً كثيراً من الصعوبات الإملائية، ولكنه طالب بالتدريب على ما سبق، ويجب العمل على تقدم التلاميذ في الكتابة وكتابتهم ألواناً من المهارات، مثل طريقة وصل حروف الكلمة الواحدة، ومراعاة التناسق بين أحجام الحروف.</p>
+
+      <div class="section-title">ب - في المرحلة الإعدادية</div>
+      <p>منهج الإملاء في هذه المرحلة بطالب بتدريب التلاميذ على الصعوبات الإملائية المتعلقة برسم الهمزة في جميع صورها، وكتابة الألف اللينة، والكلمات التي يُحذف منها حرف، أو يُزاد فيها حرف، وكل ذلك بصورة أوفى مما في المرحلة الابتدائية.</p>
+
+      <div class="section-title">جـ - في دور المعلمين والمعلمات</div>
+      <p>منهج الإملاء للصفين الأول والثاني من هذه المرحلة يشمل جميع الصعوبات الإملائية التي مرت بالتلميذ قبل ذلك، ولكن بصورة أوفى وأشمل، ويتناول - كذلك - الأحوال التي تشذّ عن القواعد المدروسة في المرحلة الإعدادية.</p>
+    </section>
+
+    <section class="content-section" id="ch1-8">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الأول <span>›</span> مادة الإملاء وطريقة تدريبه</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الأول</span>
+        <h1 class="chapter-title">مادة الإملاء وطريقة تدريبه</h1>
+      </div>
+      <div class="section-title">مادة الإملاء</div>
+      <p>إذا أحسن اختيار قطعة الإملاء، كان في ذلك كبير نفع للتلاميذ؛ ولهذا يجب مراعاة ما يأتي:</p>
+      <ul class="numbered-list">
+        <li>أن تكون القطعة مشوِّقة بما تحويه من معلومات طريفة، وتزيد أفكار التلاميذ، وتمدهم بألوان من الخبرة والثقافة.</li>
+        <li>أن تكون متصلة بحياة التلاميذ، ملائمة لمستوى العقل، مرتبطة بما يدرسونه في فروع اللغة والمواد الأخرى.</li>
+        <li>أن تكون مفرداتها سهلة مفهومة، ولا يتسع مجال القطعة الإملائية للمفردات اللغوية الصعبة؛ فلها مجالات لغوية أخرى في موضوعات متنوعة.</li>
+        <li>الخط: ينبغي أن نحمل التلاميذ دائماً على تجويد خطهم، في كل عمل كتابي، وأن تكون جميع التمرينات الكتابية تدريباً على الخط الجيد.</li>
+        <li>المهارات والعادات المحمودة: في درس الإملاء مجال متسع لأخذ التلاميذ بكثير من العادات والمهارات؛ فيه تعويد التلاميذ جودة الإصغاء، والنظافة والتنسيق، وتنظيم الكتابة باستخدام علامات الترقيم.</li>
+      </ul>
+      <div class="section-title">طريقة تدريبه</div>
+      <p>يسير المدرس على حسب الخطوات التالية:</p>
+      <ul class="numbered-list">
+        <li>التمهيد لموضوع القطعة، بقراءتها وفهمها قبل الكتابة.</li>
+        <li>عرض القطعة في الكتاب أو البطاقة أو على سبورة إضافية، دون أن ينطق كلماتها في البطاقة أو السبورة.</li>
+        <li>قراءة المدرس القطعة قراءة نموذجية.</li>
+        <li>قراءات فردية من التلاميذ.</li>
+        <li>أسئلة في معنى القطعة، إذا كانت جديدة على التلاميذ.</li>
+        <li>تهجي الكلمات الصعبة التي في القطعة، وكلمات مشابهة لها.</li>
+        <li>إملاء القطعة، ويراعى في الإملاء ما يأتي: النقل والإملاء مع مراعاة الدقة الكافية.</li>
+        <li>قراءة المدرس القطعة مرة أخرى ليلحق التلاميذ ما وقعوا من خطأ.</li>
+        <li>جمع الكراسات بطريقة منظمة هادئة.</li>
+      </ul>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section class="content-section" id="ch2-intro">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثاني <span>›</span> تمهيد</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثاني</span>
+        <h1 class="chapter-title">الهمزة</h1>
+        <p class="chapter-desc">تمهيد وتعريف</p>
+      </div>
+      <p>يجدر بنا أولاً أن ننبه إلى أن هناك فرقاً بين الهمزة والألف اللينة:</p>
+      <div class="rule-box">
+        <p><strong>فالهمزة</strong> حرف يقبل جميع الحركات، مثل الهمزة المقترحة في «أجاب» و«الاكسورة» في «إجابة» و«المضمومة» في «أُجيب».</p>
+        <p><strong>والهمزة تقع في أول الكلمة</strong>، مثل: أكرام – أخذ – أسرة، وفي وسط الكلمة، مثل: سأل – أل – سؤر، وفي آخر الكلمة، مثل: بدأ – شاطئ – تكافؤ.</p>
+      </div>
+      <p>أما الألف اللينة فهي ألف ساكنة مفتوح ما قبلها: مثل ألف كتاب، وهي تقع في وسط الكلمة، مثل: قال – ساعة، وفي آخرها، مثل: دعا – معطى – مستشق.</p>
+      <div class="highlight-text">وهذه الألف لا تقبل الحركات؛ ولهذا لا نقدر عليها حركات الإعراب، إذا كانت في آخر الكلمة المعربة.</div>
+    </section>
+
+    <section class="content-section" id="ch2-1">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثاني <span>›</span> الهمزة أول الكلمة</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثاني</span>
+        <h1 class="chapter-title">الهمزة في أول الكلمة</h1>
+      </div>
+      <a class="video-link-box" href="https://youtu.be/otK1l0TaWis?si=GdTU0t3Fqm9MGw70" target="_blank" rel="noopener">
+        <div class="video-play-icon"></div>
+        <div class="video-info">
+          <div class="video-label">▶ يوتيوب · شرح مرئي</div>
+          <div class="video-title">الهمزة أول الكلام</div>
+        </div>
+        <div class="video-arrow">←</div>
+      </a>
+
+      <p>الهمزة في أول الكلمة إما همزة وصل وإما همزة قطع.</p>
+      <div class="section-title">همزة الوصل</div>
+      <p>فهمزة الوصل همزة يُتوصل بها إلى النطق بالحرف الساكن، وهي تظهر في النطق حين نبدأ الكلمة التي وُقفت فيها الهمزة في أولها، ولا تظهر في النطق حين تقع هذه الكلمة في وسط الكلام المتصل.</p>
+      <div class="rule-box">
+        <p>أما همزة القطع فتظهر في النطق حين نبدأ بنطق الكلمة التي تأتي هذه الهمزة في أولها، وتظهر أيضاً في النطق حين تأتي هذه الكلمة في وسط الكلام المتصل. مثل همزة قطع «أقبل» حين نقول: «أقبل الناجح مسروراً»، وكذلك حين نقول: «الناجح أقبل مسروراً».</p>
+      </div>
+      <div class="section-title">مواضع همزة الوصل</div>
+      <div class="subsection-title">(١) في الأسماء</div>
+      <ul class="numbered-list">
+        <li>الأسماء الستة الآتية: اسم . ابن . ابنة . ابنُم . امرؤ . امرأة . وكذلك مثنى هذه الأسماء: اسمان . ابنان . ابنتان...</li>
+        <li>الأسماء الثلاثة الآتية: اثنان . اثنتان . ايمن الله، ومختصرها (ايم الله).</li>
+        <li>مصدر الفعل الخماسي، مثل: اجتماع . اتحاد . اشتراك . ابتداء . الامتحان . انتقاف . ابتسام . الانتظار . التهناء.</li>
+        <li>مصدر الفعل السداسي، مثل: استقرار . استقرار . استيعاب . استدلال . اشتشباث . استقرار . استعداد . الاستشارة.</li>
+      </ul>
+      <div class="subsection-title">(ب) في الأفعال</div>
+      <ul class="numbered-list">
+        <li>ماضي الخماسي، مثل: اجتمع . اتحد . اشترك . ابتدأ . امتحن . اتفق . اختلف . أدخر . انتاف . اقتسم . انتهى.</li>
+        <li>ماضي السداسي، مثل: استخرج . استقل . استقبل . استوعب . استدل . استحسن . استعد . استشار.</li>
+        <li>أمر الخماسي، مثل: اجتمع . اتحد . اجتهد . اشترك . ابتدئ . اتفق . أدخر . ابتسم . انتظر . انته.</li>
+        <li>أمر السداسي، مثل: استخرج . استقل . استقبل . استقر . استدل . استوعب.</li>
+        <li>أمر الثلاثي، مثل: اكتب . اجلس . افتح . اجلس . اذكر . ادعُ . اه . اجـرـر.</li>
+      </ul>
+      <div class="subsection-title">(هـ) في الحروف</div>
+      <p>همزة «أل» مثل: التلميذ . الراعي . المشترك . السابق . الذي . التي . اللذان . اللتان . الذين . اللاتي . اللاتق . الله.</p>
+    </section>
+
+    <section class="content-section" id="ch2-2">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثاني <span>›</span> مواضع همزة القطع</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثاني</span>
+        <h1 class="chapter-title">مواضع همزة القطع</h1>
+      </div>
+      <div class="subsection-title">(١) في الأسماء</div>
+      <p>جميع الأسماء، إلا ما تقدم ذكره في همزة الوصل، وذلك مثل: أبناء . أخوات . أخ . أخت . أعمال . أحمد . إبراهيم . أفضل . أشرف، ومثالها في الضمائر: أنا . أنت . أتم . إياي . إياك، وفي الأدوات: إذا الشرطية . إذ الظرفية . أى . أما الاستفهامية.</p>
+      <div class="subsection-title">(ب) في الأفعال</div>
+      <ul class="numbered-list">
+        <li>ماضي الثلاثي المهموز، مثل: آى . آى . أكل . أسف . أمن . أوى.</li>
+        <li>ماضي الرباعي، مثل أبدى . أجرى . أحسن . أخاف . أسرع . أطال . أعلن . أعدّ . أفعد . أقبل . أكل . أحبّ . أمن . أهدى . أوصى . آخ.</li>
+        <li>أمر الرباعي، مثل: أسرع . أجب . أوقد . أقيل . أكل . أيد . ألق . آبد.</li>
+        <li>همزة المضارعة، سواء أكان الماضي ثلاثياً كما في «أكتب» أم رباعياً كما في «أسافر» أم خماسياً كما في «أختار» أم سداسياً كما في «أستحسن».</li>
+      </ul>
+      <div class="subsection-title">(د) في الحروف</div>
+      <p>كل الحروف همزتها همزة قطع ما عدا أل التعريفية فهمزتها همزة وصل، وذلك مثل: همزة الاستفهام، همزة النداء، همزة التسوية، أم، أو، أن، إن، إنّ، أن، إلا، إلا، إذ ما.</p>
+
+      <div class="section-title">رسم الهمزة في أول الكلمة</div>
+      <div class="rule-box">
+        <p><strong>١ - همزة الوصل ترسم ألفاً فقط</strong>، أي ليس فوقها ولا تحتها همزة، سواء أكانت في أول الكلام أم في وسط الكلام، أم في وسطه.</p>
+        <p>ومن أخطاء ما نراه من وضع الهمزة فوق الألف أو تحتها في مثل: اجتمعت هيئة الاتحاد الإشتراكي، ومثل لأشرح الشؤون الاجتماعية.</p>
+      </div>
+      <div class="rule-box">
+        <p><strong>٢ - وهمزة القطع إذا وقعت في أول الكلام أو وقعت في وسطه تكتب ألفاً فوقها همزة إذا كانت مفتوحة، مثل: أسرة . ألبن من الزهر.</strong></p>
+        <p>وتكتب ألفاً تحتها همزة إذا كانت مكسورة، مثل: إن إصلاح المظلومين واجب.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="ch2-3">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثاني <span>›</span> الهمزة وسط الكلمة</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثاني</span>
+        <h1 class="chapter-title">الهمزة في وسط الكلمة</h1>
+      </div>
+      <a class="video-link-box" href="https://youtu.be/_5Nz7rLqx-8?si=trJtgZZq-t35hH-L" target="_blank" rel="noopener">
+        <div class="video-play-icon"></div>
+        <div class="video-info">
+          <div class="video-label">▶ يوتيوب · شرح مرئي</div>
+          <div class="video-title">الهمزة المتوسطة</div>
+        </div>
+        <div class="video-arrow">←</div>
+      </a>
+
+      <p>يرتبط رسم الهمزة المتوسطة بثلاثة أشياء، وهو:</p>
+      <ol class="alpha-list">
+        <li><span class="label">أ</span> ضبط هذه الهمزة</li>
+        <li><span class="label">ب</span> ضبط الحرف الذي قبلها</li>
+        <li><span class="label">جـ</span> نوع الحرف الذي قبلها إذا كان حرف علة</li>
+        <li><span class="label">د</span> وبعدها</li>
+      </ol>
+
+      <div class="section-title">١ - الهمزة المتوسطة الساكنة</div>
+      <p>هذه الهمزة لا يكون الحرف قبلها إلا متحركاً. وقاعدة رسمها أن تكتب على حرف مناسب لحركة الحرف الذي قبلها:</p>
+      <ul class="numbered-list">
+        <li><strong>فتكتب على ألف إذا كان ما قبلها مفتوحاً</strong>، مثل: يأمر – يألف – شأنه – رأس – رأفة – مأدة – ماد – مألوف – مأمون – الكساء – (بالبناء المجهول).</li>
+        <li><strong>وتكتب على واو إذا كان ما قبلها مضموماً</strong>، مثل: مؤمن – رؤية – شؤم – شؤر – بؤس – يؤدي – بُؤَر – يُؤمَّن – مُؤتَمَن – يُؤثَر – مُؤثِّل.</li>
+        <li><strong>وتكتب على ياء إذا كان ما قبلها مكسوراً</strong>، مثل: مطمئن . سئم . سئل . أتسكم . ألله . بئن . ئُد . يكتئب . يلتئم . لا تجبرون. أئنكا . مبتدئين . أُبطئوا . وأمرهم.</li>
+      </ul>
+
+      <div class="section-title">ب - الهمزة المتوسطة المفتوحة</div>
+      <p>هذه الهمزة قد يكون الحرف قبلها متحركاً بالفتح، أو الغضم، أو الكسر، وقد يكون ساكناً. وتنشأ من اختلاف هذه الحالات الصور الآتية:</p>
+      <ul class="numbered-list">
+        <li>أن يكون ما قبلها مفتوحاً فترسم على ألف، سواء أكان ما بعدها حرفاً صحيحاً أم ألفاً، مثل: سأل – زأر – داب – وأد – اتأد – متأمل – متأتخر – يتأخر – يتأذى – اكتأب – اكتأب – يتاءمل.</li>
+        <li>أن يكون ما قبلها مفتوحاً وبعدها ألف المد، أو ألف الاثنين فترسم حينئذٍ هي وهذه الألف مدةً على ألف. مثل: مكافأت – مكافأت – مكافأ – براءآ – مراءة – مباراة – مباراة – شآن – نشآن – مستشآن – فحتآن – متآن.</li>
+        <li>أن يكون ما قبلها مفتوحاً وما بعدها واو أو ألف المد، فترسم حينئذٍ الهمزة مفردة، ولو كان بعدها ألف مدة، مثل: مكافأات – مكافأت – مكافأت – ماسأوا (جمع ماسأ).</li>
+        <li>أن يكون ما قبلها ساكناً وهو حرف صحيح، وليس بعدها ألف، فتكتب الهمزة على ألف إذا إذا كانت الهمزة مفتوحة وكانت تلك الألف متفرقة...</li>
+      </ul>
+    </section>
+
+    <section class="content-section" id="ch2-4">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثاني <span>›</span> جدول الهمزة المتوسطة</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثاني</span>
+        <h1 class="chapter-title">جدول أحوال الهمزة المتوسطة</h1>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <caption>جدول موجز لأحوال الهمزة المتوسطة</caption>
+          <tr>
+            <th rowspan="2">ضبط ما قبل الهمزة</th>
+            <th rowspan="2">ضبط الهمزة</th>
+            <th colspan="4">أمثلة للهمزة</th>
+          </tr>
+          <tr>
+            <th>على ألف</th>
+            <th>على واو</th>
+            <th>على ياء</th>
+            <th>مفردة</th>
+          </tr>
+          <tr>
+            <td rowspan="3"><strong>فتحة</strong></td>
+            <td>فتحة بدون تنوين</td>
+            <td>بدأ . الملجأ</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>فتحة مع التنوين</td>
+            <td>خطأً . مبدأً</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>ضمة</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>الخطأُ</td>
+          </tr>
+          <tr>
+            <td rowspan="3"><strong>ضمة</strong></td>
+            <td>فتحة بدون تنوين</td>
+            <td>—</td>
+            <td>لن يجرؤ. التكافؤ</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>فتحة مع التنوين</td>
+            <td>—</td>
+            <td>تكافؤاً</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>ضمة أو كسرة</td>
+            <td>—</td>
+            <td>يجرؤُ / التكافؤُ / التكافؤِ</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td rowspan="3"><strong>كسرة</strong></td>
+            <td>فتحة بدون تنوين</td>
+            <td>—</td>
+            <td>—</td>
+            <td>الشاطئ</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>فتحة مع التنوين</td>
+            <td>—</td>
+            <td>—</td>
+            <td>شاطئاً</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>ضمة أو كسرة</td>
+            <td>—</td>
+            <td>—</td>
+            <td>البادئُ . القارئُ / القارئِ</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>سكون</strong></td>
+            <td>فتحة</td>
+            <td>يسأل</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>سكون (واو)</strong></td>
+            <td>ضمة</td>
+            <td>—</td>
+            <td>صول / ثُول</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>سكون (ياء)</strong></td>
+            <td>أي ضبط</td>
+            <td>—</td>
+            <td>—</td>
+            <td>هيئة / بيئة</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>سكون (غير صحيح)</strong></td>
+            <td>أي ضبط</td>
+            <td>هَوَاء</td>
+            <td>—</td>
+            <td>—</td>
+            <td>مروءة (سكون + واو)</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section" id="ch2-5">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثاني <span>›</span> الهمزة آخر الكلمة</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثاني</span>
+        <h1 class="chapter-title">الهمزة في آخر الكلمة</h1>
+      </div>
+      <a class="video-link-box" href="https://youtu.be/VWVCzUE8_KU?si=V1SctcxFNhb2B1Md" target="_blank" rel="noopener">
+        <div class="video-play-icon"></div>
+        <div class="video-info">
+          <div class="video-label">▶ يوتيوب · شرح مرئي</div>
+          <div class="video-title">الهمزة المتطرفة</div>
+        </div>
+        <div class="video-arrow">←</div>
+      </a>
+
+      <p>يرتبط رسم هذه الهمزة بضبط الحرف الذي قبلها.</p>
+      <div class="rule-box">
+        <p><strong>١ - فإذا كان ما قبلها ساكناً</strong> رسمت الهمزة مفردة، سواء أكان هذا الساكن حرفاً صحيحاً أم ألفاً أم واواً أم ياءً. مثل: جز . رزّ . عب . بده . كف . ملء . دفء . شيء. وإذا كانت الألف المتفرقة علة رسمت الهمزة مفردة: جزاء . هناء . عداء . غذاء . وباء . لقاء . أصدقاء . هواء . بياء . أنبياء . بيداء.</p>
+      </div>
+      <div class="rule-box">
+        <p><strong>٢ - وإذا كان ما قبلها متحركاً</strong> رُسمت الهمزة على حرف مناسب لحركة ما قبلها:</p>
+        <p>أ - فإذا كان ما قبلها مفتوحاً رُسمت على ألف، سواء أكانت هي مفتوحة أم مضمومة أم مكسورة أم ساكنة. مثل: قرأ . بدأ . نشأ . نشأاً . بدأاً. الخطأُ . خطأً . مبدأُ . مبدأً. أما إذا كانت الهمزة مفتوحة في آخر اسم منصوب منوّن لا يُكتب بعدها ألف.</p>
+        <p>ب - وإذا كان ما قبلها مضموماً رُسمت على واو، سواء أكانت هي مفتوحة أم مضمومة. مثل: يبدو – يؤدو – دفوء – التكافو – سموء – مروءة – بلوء – نبوه.</p>
+        <p>جـ - وإذا كان ما قبلها مكسوراً رُسمت على ياء. مثل: ظبي . طبي . قرى . لن ينشئ . لن يبدئ . لن يأتي . لن يمالئ.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="ch2-6">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثاني <span>›</span> جدول الهمزة المتطرفة</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثاني</span>
+        <h1 class="chapter-title">جدول أحوال الهمزة المتطرفة</h1>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <caption>جدول موجز لأحوال الهمزة المتطرفة</caption>
+          <tr>
+            <th rowspan="2">ضبط ما قبل الهمزة</th>
+            <th colspan="4">أمثلة للهمزة</th>
+          </tr>
+          <tr>
+            <th>على ألف</th>
+            <th>على واو</th>
+            <th>على ياء</th>
+            <th>مفردة</th>
+          </tr>
+          <tr>
+            <td><strong>فتحة بدون تنوين</strong></td>
+            <td>بدأ . الملجأ</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>فتحة مع التنوين</strong></td>
+            <td>خطأً . مبدأً</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>ضمة بدون تنوين</strong></td>
+            <td>—</td>
+            <td>يجرؤ . التكافؤ</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>ضمة مع التنوين</strong></td>
+            <td>—</td>
+            <td>تكافؤاً</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>كسرة بدون تنوين</strong></td>
+            <td>—</td>
+            <td>—</td>
+            <td>الشاطئُ</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>كسرة مع التنوين</strong></td>
+            <td>—</td>
+            <td>—</td>
+            <td>شاطئاً</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>سكون (حرف صحيح)</strong></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>جزء . كفء . ملء . دفء</td>
+          </tr>
+          <tr>
+            <td><strong>سكون (ألف مد)</strong></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>ماء . سماء . هواء</td>
+          </tr>
+          <tr>
+            <td><strong>سكون (واو مد)</strong></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>نشوء . هدوء . ضوء . وضوء</td>
+          </tr>
+          <tr>
+            <td><strong>سكون (ياء مد)</strong></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>شيء . بريء . هيء</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section" id="ch2-7">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثاني <span>›</span> مفردات للتدريب</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثاني</span>
+        <h1 class="chapter-title">مفردات منوعة للتدريب على الهمزة</h1>
+      </div>
+      <p>نعرض فيما يلي طوائف من الكلمات المهموزة، تشتمل كل طائفة منها على مجموعة من الكلمات التي تتحد مادتها اللغوية، أو تتقارب، ليكون ذلك أدعى إلى تثبيت القواعد الإملائية في الذهن في صور مختلفة، باختلاف ضبطها وضبط ما قبلها:</p>
+
+      <div class="subsection-title">١ - بدأ</div>
+      <div class="examples-grid">
+        <span class="ex-word">بدأ</span><span class="ex-word">بدأتُ</span><span class="ex-word">بادئ</span><span class="ex-word">بادئاً</span><span class="ex-word">بدئيّ</span><span class="ex-word">مبتدأ</span><span class="ex-word">ابتدأ</span><span class="ex-word">ابتداء</span><span class="ex-word">مبادئ</span><span class="ex-word">مبتدئ</span><span class="ex-word">مبتدئون</span><span class="ex-word">الابتداء</span><span class="ex-word">بدا</span><span class="ex-word">بدءاً</span>
+      </div>
+
+      <div class="subsection-title">٢ - برأ</div>
+      <div class="examples-grid">
+        <span class="ex-word">برئ</span><span class="ex-word">برأ</span><span class="ex-word">بريء</span><span class="ex-word">برآء</span><span class="ex-word">أبرياء</span><span class="ex-word">برأه</span><span class="ex-word">برأَن</span><span class="ex-word">برأتهم</span><span class="ex-word">براءة</span><span class="ex-word">أبرأ</span><span class="ex-word">مبرأة</span>
+      </div>
+
+      <div class="subsection-title">٣ - أبطأ</div>
+      <div class="examples-grid">
+        <span class="ex-word">أبطأ</span><span class="ex-word">أبطئي</span><span class="ex-word">يبطئ</span><span class="ex-word">بطيئة</span><span class="ex-word">بطؤه</span><span class="ex-word">بطئاً</span><span class="ex-word">بطاء</span><span class="ex-word">مبطان</span><span class="ex-word">مبطئان</span><span class="ex-word">مبطئين</span><span class="ex-word">مبطأ</span>
+      </div>
+
+      <div class="subsection-title">٤ - جرؤ</div>
+      <div class="examples-grid">
+        <span class="ex-word">جرؤ</span><span class="ex-word">يجرؤ</span><span class="ex-word">جرأة</span><span class="ex-word">جروءاً</span><span class="ex-word">جريء</span><span class="ex-word">تجرآن</span><span class="ex-word">يجرؤون</span><span class="ex-word">متجرئون</span><span class="ex-word">متجرئين</span><span class="ex-word">متجرئاً</span><span class="ex-word">جريئة</span><span class="ex-word">متجرئات</span>
+      </div>
+
+      <div class="subsection-title">٥ - جاء</div>
+      <div class="examples-grid">
+        <span class="ex-word">جاء</span><span class="ex-word">جاءوا</span><span class="ex-word">جاءت</span><span class="ex-word">جئنا</span><span class="ex-word">جيئة</span><span class="ex-word">مجيء</span><span class="ex-word">يجيء</span><span class="ex-word">لا يجيء</span><span class="ex-word">يجيئان</span><span class="ex-word">يجيئون</span><span class="ex-word">تجيئان</span><span class="ex-word">جائيات</span>
+      </div>
+
+      <div class="subsection-title">٦ - حيا</div>
+      <div class="examples-grid">
+        <span class="ex-word">حيا</span><span class="ex-word">يحيا</span><span class="ex-word">يُحييه</span><span class="ex-word">محيا</span><span class="ex-word">حيٌّ</span><span class="ex-word">حياة</span><span class="ex-word">أحياء</span><span class="ex-word">خابتين</span><span class="ex-word">حابثنا</span><span class="ex-word">أحيانا</span><span class="ex-word">مُحيِّي</span><span class="ex-word">يُحيِّيهِ</span>
+      </div>
+
+      <div class="subsection-title">٧ - خطأ</div>
+      <div class="examples-grid">
+        <span class="ex-word">خطأ</span><span class="ex-word">خطأً</span><span class="ex-word">خطئت</span><span class="ex-word">أخطأ</span><span class="ex-word">أخطأت</span><span class="ex-word">مخطئ</span><span class="ex-word">مخطئة</span><span class="ex-word">مخطئون</span><span class="ex-word">أخطاء</span><span class="ex-word">مخطئين</span><span class="ex-word">مُخطأ</span><span class="ex-word">مخطئات</span><span class="ex-word">تخطئتين</span><span class="ex-word">مخطئتان</span>
+      </div>
+
+      <div class="subsection-title">٨ - رأس</div>
+      <div class="examples-grid">
+        <span class="ex-word">رأس</span><span class="ex-word">رأسان</span><span class="ex-word">أرأس</span><span class="ex-word">رأسه</span><span class="ex-word">رأسكم</span><span class="ex-word">رؤساء</span><span class="ex-word">رؤساؤكم</span><span class="ex-word">رئاسة</span><span class="ex-word">رئاسي</span><span class="ex-word">الرئيس</span><span class="ex-word">ترأّس</span><span class="ex-word">الرُّؤاسى</span>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section class="content-section" id="ch3-1">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثالث</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثالث</span>
+        <h1 class="chapter-title">الألف اللينة</h1>
+      </div>
+      <p>هي ألف ساكنة مفتوح ما قبلها، مثل ألف كتاب، وعصا، وعاد، ويخشى، وإلى، وعلى، وهي لا تأتي في أول الكلمة لأنها ساكنة، وإنما تأتي في وسط الكلمة، أو في آخرها.</p>
+
+      <div class="section-title">الألف المتوسطة</div>
+      <p>ترسم الألف المتوسطة مطلقاً - سواء أكانت توسطها أصلياً أم عارضاً - فالمتوسطة أصلاً هي التي يكون بعدها حرف أو أكثر من الحروف الأصلية في الكلمة، مثل: قال – شارع – ينام، والمتوسطة توسطاً عارضاً هي الألف التي كانت في آخر الكلمة ثم لُحق بآخر الكلمة شيء، مثل تاء التأنيث، أو الضمير، أو ما الاستفهامية.</p>
+      <p>وأمثلها من الأسماء: فتاة – غداء – مولاه – مُناه، ومن الأفعال: يناسك – يلقاكم – يرضاها، ومن الحروف: إلام تقاطع؟ علام تظل مفكراً؟ حتام تنتظر؟</p>
+
+      <div class="section-title">الألف المتطرفة</div>
+      <div class="subsection-title">في الأسماء</div>
+      <div class="rule-box">
+        <p><strong>١ - في الأسماء الأعجمية</strong>: ترسم ألفاً. مثل: تلا – سخا – قنا – يافا – حيفا – شيرا – بنها – طنطا – زفتا – تريا – دنيا – ريّا – محها – معها – زوايا – صجايا – سجايا – قضايا – هدايا – منايا.</p>
+        <p><strong>إلا</strong> إذا كانت الكلمة علماً كانت الألف اللينة ترسم ياءً، وذلك تفرقة بينها وبين فعلاً (يحيا).</p>
+      </div>
+      <div class="rule-box">
+        <p><strong>٢ - الأسماء المبنية</strong>: ترسم ألفاً مثل الأدوات: إذا الظرفية – مهما – حيثما – كيفما الاسمية وكذلك الضمائر: أنا – نا – هـا – كا، وأسماء الإشارة: هنا – هاذا – هاته – هاتى. ماعدا خمسة أسماء هي: لدى – متى – أنّى – أولى (اسم إشارة) – الألف الموصولة – فتكتب ألفها ياء.</p>
+      </div>
+      <div class="rule-box">
+        <p><strong>٣ - في الأسماء العربية المعربة</strong>: تكتب ألفاً إذا كان الاسم ثلاثياً والألف منقلبة عن واو، مثل: الحجا (العقل) – الحفاء – الذرا – الرما – الزيادة – الرضا – الضحاء – العصا – الفلا – العلا – المرعى – الفقا – السما – كذلك المنسوب إليها (آل المرعى – الألف لا تعتب من أحرف الكلمة).</p>
+        <p>وتكتب ياءً في غير ذلك: بأن تكون في اسم ثلاثي وهي منقلبة عن ياء، مثل: أذى – ذُقى – فتى – القلي – الهوى – المُشرى – السُّرى – البغض.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="ch3-2">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثالث <span>›</span> الألف المتطرفة في الأفعال</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثالث</span>
+        <h1 class="chapter-title">الألف المتطرفة في الأفعال والحروف</h1>
+      </div>
+      <div class="section-title">في الأفعال</div>
+      <div class="rule-box">
+        <p><strong>(أ) ترسم ألفاً إذا كانت آخر فعل ثلاثي وكانت منقلبة عن واو</strong>، مثل: ألا – بدا – جلا – جفا – جلا – دنا – سطا – سما – رزكا – ربا – عدا – علا – غدا – غزا – طفا – كشا – ها – كا – كما – نجا – محا.</p>
+        <p><strong>(ب) وترسم ياءً فيما عدا ذلك:</strong> بأن كانت آخر فعل ثلاثي وكانت منقلبة عن ياء، مثل: أفي – آتى – أوى – أدى – بكى – بني – جري – حكى – سعي – روي – دري – حوي – هوي – هدي – نوى – قلى – قضى – طوى – لوى – عوى – غوى – مشي – كوى – نلى.</p>
+      </div>
+      <div class="rule-box">
+        <p><strong>٢ - في ثبتة أفعال ثلاثية آخرها ألف</strong>، وهذه الألف منقلبة عن واو، في لغة، ومن ياء في لغة أخرى؛ ولهذا يجوز رسم ألفها واواً أو ياءً. مثل: نما – نى، ويُنمي – وينمو. والمضارع ينمو – وينمي، فالمضارع ينمو – ينمي، ولكن الأحسن أن تكتب على أكثر اللغتين استعمالاً.</p>
+      </div>
+
+      <div class="section-title">في الحروف</div>
+      <p>ترسم ألفاً، مثل: إذا التجائية – إذما – إلاّ – ألاّ – أما – إمّا – أيّا – لولا – ما (الحرفية) – ها (التنبيهية) – هلا – يا – ماعدا أربعة أحرف أكثرها الفاء ألفها ياء: على . إلى . حتى . بلى.</p>
+    </section>
+
+    <section class="content-section" id="ch3-3">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثالث <span>›</span> الألف المتطرفة في الأسماء العربية المعربة</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثالث</span>
+        <h1 class="chapter-title">تكملة: الألف اللينة في الأسماء المعربة ذات الأكثر من ثلاثة أحرف</h1>
+      </div>
+      <div class="rule-box">
+        <p>أما الألف الثالثة في آخر الاسم فيعرف أصلها بالرجوع إلى المعاجم وملاحظة مثناها وجمعها. ولكن ما يساعد على معرفة هذا الأصل: <strong>ملاحظة مضارع الضارع</strong>، فإذا جاءت الألف المضارع الأصل واواً رُسمت ألف الماضي ألفاً، رسمت ألف الماضي ألفاً.</p>
+        <p>مثل: يدنو – ينمو – يصفو – يرنو – يغزو – ينجو – ويجمع – فيرسم: دنا – ينما – صفا – رنا – سما – غزا – نجا – عا.</p>
+      </div>
+      <p>وإذا جاءت ألف المضارع ياءً رُسمت ألف الماضي ياءً:</p>
+      <div class="examples-grid">
+        <span class="ex-word">آتى</span><span class="ex-word">أتى</span><span class="ex-word">انتهى</span><span class="ex-word">اشترى</span><span class="ex-word">اصطفى</span><span class="ex-word">افتدى</span><span class="ex-word">ارتقى</span><span class="ex-word">استمرى</span><span class="ex-word">استثنى</span><span class="ex-word">استهدى</span><span class="ex-word">استعلى</span><span class="ex-word">استولى</span><span class="ex-word">استدعى</span><span class="ex-word">استرعى</span><span class="ex-word">استرضى</span><span class="ex-word">استقصى</span>
+      </div>
+      <p>فإن كان قبل الألف ياء رُسمت الألف اللينة المتطرفة ألفاً مثل: أحيا – تزيّا – يتزيّا – أعيا.</p>
+    </section>
+
+    <section class="content-section" id="ch3-4">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثالث <span>›</span> ملاحظات تكميلية</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثالث</span>
+        <h1 class="chapter-title">ملاحظات تكميلية في الألف اللينة</h1>
+      </div>
+      <div class="note-box">
+        <div class="note-box-title">ملاحظة (أ)</div>
+        <p>حرف المضارعة يُمدّ في أحرف الفعل، فالفعل «يُدعى» المبني للمجهول يكتب ياؤه ياءً؛ لأنها رابعة (بند ٢).</p>
+      </div>
+      <div class="note-box">
+        <div class="note-box-title">ملاحظة (ب)</div>
+        <p>في الثلاثة أفعال ثلاثية آخرها ألف، وهذه الألف منقلبة عن واو في لغة، ومن ياء في أخرى، ولهذا يجوز رسم ألفها ألفاً أو ياءً، مثل: نما – نى، وينمو وينمي... ولكن الأحسن أن تكتب على أكثر اللغتين استعمالاً.</p>
+      </div>
+      <div class="section-title">الحروف التي تُحذف والحروف التي تُزاد</div>
+      <div class="warn-box">
+        <p>يذكر بعض الكتاب من كلمتَي «ابن» و«ابنة» ألفها وذلك بشروط وقيود معينة. ومن أمثلة الألف التي لا داعي إلى حذفها: وهاذان وهؤلاء والله وأيتها ويا أيها والنداء في النداء وغير ذلك مما ورد في هذا الباب.</p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section class="content-section" id="ch4-1">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الرابع</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الرابع</span>
+        <h1 class="chapter-title">الحروف التي تحذف من الكتابة</h1>
+      </div>
+      <p>أشهر هذه الحروف: الألف، و«أل»، والميم، والنون، والواو، والياء.</p>
+      <div class="section-title">حذف الألف</div>
+      <div class="subsection-title">الألف التي تُحذف من أول الكلمة</div>
+      <div class="rule-box">
+        <p><strong>أولاً - تحذف الألف من كلمة «ابن» وكلمة «ابنة»:</strong></p>
+        <p><strong>١ - إذا</strong> كانت كل منهما مفردة، وواقعة بين علمين متصلين، وكانت نعتاً للعلم الأول، ولم تقع في أول السطر، وتفصيل هذه الشروط كما يلي:</p>
+        <ul style="margin: 8px 0 8px 20px; line-height: 2;">
+          <li>أن تكون كلمة «ابن» أو «ابنة» مفردة، مثل: فتح عمرو بن العاص مصر.</li>
+          <li>أن تقع بين علمين لا يفصل بينهما شيء.</li>
+          <li>ألا تقع كلمة «ابن» أو «ابنة» في أول السطر، وإلا بقيت الألف.</li>
+        </ul>
+      </div>
+      <div class="rule-box">
+        <p><strong>٢ - تحذف همزة الوصل إذا وقعت بعد همزة الاستفهام</strong>، مثل: أشبه جد؟ أسمعت هذا؟ أل هل اخترت كتاباً؟</p>
+        <p><strong>ثانياً - تحذف همزة الوصل إذا دخلت عليها «لام» الاستفهام</strong>، مثل: أشبه جد؟ أل هل اخترت كتاباً؟</p>
+        <p><strong>ثالثاً - تحذف الألف من كلمة «اسم» في البسملة الكاملة</strong> (بسم الله الرحمن الرحيم) أما نحو: باسم الوطن، وباسم الملك القادر، وبالسمك اللحوم فلا تحذف.</p>
+        <p><strong>رابعاً - تحذف ألف «أل» إذا دخل عليها اللام</strong>، سواء أكانت اللام مكسورة مثل: لليمون فوائد، أم كانت مفتوحة مثل: لله الجري. أمتع النفس وللعفو أليق بالأحرار.</p>
+      </div>
+
+      <div class="subsection-title">الألف التي تُحذف من وسط الكلمة</div>
+      <ul class="numbered-list">
+        <li>تُحذف الألف من لفظ الجلالة «الله» ومن كلمة «إله» ومن «أل» أو مع «أل» الاستفهامية.</li>
+        <li>وتُحذف من كلمة «الرحمن» إذا كانت مقرونة بأل، أما «لا زلت رحماناً كريماً» فلا حذف؛ لأنها ليست من الاسم الكريم.</li>
+        <li>وتُحذف من بعض كلمات أخرى، أشهرها: لكن ساكنة النون، أو مشددة النون، ومن طه، وأولئك، والسموات.</li>
+      </ul>
+
+      <div class="subsection-title">الألف التي تُحذف من آخر الكلمة</div>
+      <ul class="numbered-list">
+        <li>تُحذف ألف ما الاستفهامية إذا سبقت بحرف جر، مثل: فيم تفكر؟ لم تسافر؟ عمّ تسأل؟ مم تعبت؟ بم تكتب؟ حتام تنتظر؟ لما الخلف بينكم؟</li>
+        <li>وتُحذف أيضاً من آخر كلمة (هه).</li>
+      </ul>
+    </section>
+
+    <section class="content-section" id="ch4-2">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الرابع <span>›</span> حذف أل والميم والنون</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الرابع</span>
+        <h1 class="chapter-title">حذف أل - حذف الميم - حذف النون</h1>
+      </div>
+      <div class="section-title">حذف أل</div>
+      <p>تُحذف أل إذا سبقت بلام، وكان بعدها لام مكسورة أو مفتوحة من لام الابتداء، أو لام الاستفهامية، أو لام الجر مكسورة، أو لام القسم الداخلة على الفعل، والفاء، والواو، وباء الجر، وسين الجر.</p>
+      <p>وتشمل هذه القاعدة الاسم الموصول لجمعي المثنى وجماعة الإناث، فإذا دخل عليها لام مكسورة أو مفتوحة حُذفت أل منه:</p>
+      <div class="example-line">الجائزة للذين يسبقان، للذان يسبقان، والجائزة (لِلذَّاني) يُحسنون تربية الأطفال، والجدالاتي يُحسنّ إدارة منازلهن.</div>
+
+      <div class="section-title">حذف الميم</div>
+      <p>يُحذف من الفعل «نِعمَ» المكسور العين إذا أدغمت فيه «ما» المكسورة العين في «نعما» بعده نحو: نعما يعظكم به.</p>
+
+      <div class="section-title">حذف النون</div>
+      <ul class="numbered-list">
+        <li>تُحذف من كلمتَي «من» و«عن» و«إن» إذا دخلتا على «ما»، سواء أكانت «ما» استفهامية أم موصولة، مثل: عمّ يبحث؟ ويُموض عنها «ما»، ومن هذه الحالة أيضاً أن المصدرية «أن» وبعدها «لا» النافية.</li>
+        <li>وتُحذف كذلك بأن المصدرية «أن» الخفيفة وبعدها «لا» النافية، فإذا وصلت «لا» بوصلت كتبت الكلمات الثلاث متصلة. وهنا اعتبرت الهمزة متوسطة فكُتبت على ياء ما قبلها مكسوراً.</li>
+        <li>وتُحذف أيضاً من أنّ المشددة وأن المخففة من الثقيلة وبعدهما «لا» الواقعة بعدهما من الثقيلة فتفصلان عن «لا» الواقعة بعدهما.</li>
+      </ul>
+    </section>
+
+    <section class="content-section" id="ch4-3">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الرابع <span>›</span> حذف الواو والياء</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الرابع</span>
+        <h1 class="chapter-title">حذف الواو - حذف الياء</h1>
+      </div>
+      <div class="section-title">حذف الواو</div>
+      <p>تُحذف تحقيقاً من الكلمات: داود، طاوس، ناؤس (مقبرة النصارى) هاوُن (ما يدق فيه).</p>
+      <div class="section-title">حذف الياء</div>
+      <ul class="numbered-list">
+        <li>تُحذف به الكتابة الياء الناشئة من إشباع الحرف المكسور في الشعر، مثل:
+          <div class="example-line">ريم على القاع بين البان والعلم &nbsp;&nbsp;&nbsp; أحل سفك دمي في الأشهر الحرم</div>
+        </li>
+        <li>وتُحذف باء الاسم المنقوص المعرف بأل إذا وقف ما قبل الياء في لغة، نحو: الداعي . والتلاقي . والتلاقي . في الداعي، والتلاقي، والتعالي.</li>
+        <li>وتُحذف باء الاسم المنقوص المعرف إذا وقفنا ساكناً ما قبل الياء في لغة: في الداعي، والتعالي، والتلاقي.</li>
+      </ul>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section class="content-section" id="ch5-1">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الخامس</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الخامس</span>
+        <h1 class="chapter-title">الحروف التي تزاد في الكتابة</h1>
+      </div>
+      <p>أشهر هذه الحروف الألف والواو.</p>
+      <div class="section-title">زيادة الألف</div>
+      <p>الألف لا تقع إلا في وسط الكلمة أو في آخرها:</p>
+      <ul class="numbered-list">
+        <li><strong>تتزاد وسطاً</strong> في كلمة «مائة» مفردة أو مركبة، مثل: ثلاثمائة، أربعمائة، خمسمائة، ستمائة، سبعمائة، ثمانمائة، تسعمائة - وكذلك إذا كانت مثنى نحو: مائتان، مائتين، أما المجموعة فلا تزاد فيها ألف، مثل: مثناة، مثتون، مئتين.</li>
+        <li><strong>وتتزاد طرفاً في المواضع الآتية</strong>:
+          <ul style="margin: 8px 0 8px 20px; line-height: 2;">
+            <li>بعد واو الجماعة، نحو: جاسوا، ولم يتكلموا، وقلتلم تحدثوا.</li>
+            <li>في آخر بيت الشعر إذا كانت للإطلاق، نحو: قفي يا أخت يوشع خبرينا... أحاديث التطور الغابرينا.</li>
+            <li>في آخر الاسم المنصوب المنون، بشرط ألا تكون بعد هاء بمزة.</li>
+            <li>في المدد من ثلاثة إلى تسعة إذا ركّبت مع مفضوض الكسور، مثل: ثلاثة وسبعمائة بخلاف ما ركّبت معها من الكسور، مثل: ربع مائة أي خمسة وعشرين، وخمس مائة أي عشرين.</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section class="content-section" id="ch5-2">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الخامس <span>›</span> زيادة الواو</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الخامس</span>
+        <h1 class="chapter-title">زيادة الواو</h1>
+      </div>
+      <p>لا مجال لزيادة الواو إلا في وسط الكلمة أو في آخرها:</p>
+      <ul class="numbered-list">
+        <li><strong>تتزاد وسطاً في</strong>: «أولى» الإشارية، وكذلك «أولاء» بدون الكاف، أو معها «أولاء». أما «الألى» اسماً موصولاً فلا تتزاد فيها الواو.</li>
+        <li><strong>وفي كلمتَي «أولو» و«أولا»</strong> بمعنى أصحاب، وهما اللتان يجمع فيهما للذكر السالم في إعرابه، مثل: نحن أولو قوة، لأن أولى النعم مذكراً لنا هذه التذكرة لأولي الألباب.</li>
+        <li><strong>وفي كلمة «أولات»</strong> بمعنى صاحبات، وهي اللتحتة جمع المؤنث السالم في إعرابه، مثل: الأمهات أولات الأطفال واجبتن وثقيل.</li>
+        <li><strong>وتتزاد طرفاً في كلمة «عمرو»</strong> مرفوعة أو مجرورة للتفرقة بينها وبين كلمة «عمر».</li>
+      </ul>
+      <div class="note-box">
+        <div class="note-box-title">شروط زيادة الواو في «عمرو»</div>
+        <p>يُشترط في زيادة الواو في كلمة «عمرو» ما يأتي: (أ) ألا تكون كلمة «عمرو» مصدراً. (ب) ألا تُضاف إلى ضمير. (د) ألا تصغّر. (د) ألا تقرن بأل. (هـ) ألا تكون منصوبة. فإذا فُقد أحد هذه الشروط فلا تتزاد فيها الواو.</p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6 -->
+    <section class="content-section" id="ch6-1">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب السادس</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب السادس</span>
+        <h1 class="chapter-title">ما يوصل بغيره من الكلمات وما يكتب منفصلاً</h1>
+      </div>
+      <p>من المفهوم أن الكتابة إنما هي تصوير خطي للألفاظ؛ وذلك بتدوين الحروف الهجائية التي تصور أصوات كل لفظ، بحيث يكون المكتوب مطابقاً للمنطوق به في ذواته حروفه وترتيبها وعددها.</p>
+      <div class="highlight-text">قاعدة الوصل العامة: «تُوصَل بغيرها كل كلمة لا يصح الابتداء بها، أو لا يصح الوقوف عليها»</div>
+
+      <div class="section-title">ما لا يصح الابتداء به في الكتابة</div>
+      <ul class="numbered-list">
+        <li>نونا التوكيد، وتوصلان بآخر المضارع والأمر، مثل: لأخدمنّ الوطن، نبيرن هذا المشروع (لنون التوكيد الثقيلة) ومثل: فكرَّن في مستقبلك (لنون التوكيد الخفيفة).</li>
+        <li>علامة المثنى في الكتابتين والكتابين، وجمع المذكر السالم في المجتمعون والمجتمعين، وجمع المؤنث السالم في الزهرات.</li>
+        <li>تاء التأنيث وتوصل بآخر الماضي، مثل: الشمس أشرقت.</li>
+        <li>الضمائر البارزة المتصلة، سواء أكانت للنصب أو الجر، وهي: ياء المتكلم وكاف الخطاب، وهاء الغائب، وما تصرف منها.</li>
+      </ul>
+
+      <div class="section-title">ما لا يصح الوقف عليه</div>
+      <ul class="numbered-list">
+        <li>الحرف المفرد أي المكون من حرف واحد، مثل: باء الجر، وكاف التشبيه، ونحو اللام جارة.</li>
+        <li>لفظ «أل» فيوصل بالاسم بعده.</li>
+        <li>الكلمة التي ركّبت مع ما بعدها تركيباً مزجياً، مثل: بعلبك، معديكرب.</li>
+        <li>المدد من ثلاثة إذا ركّبت مع مضوع الكسور، مثل: ثلاثة وسبعمائة.</li>
+      </ul>
+    </section>
+
+    <section class="content-section" id="ch6-2">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب السادس <span>›</span> كي لا ما من</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب السادس</span>
+        <h1 class="chapter-title">كي – لا – ما – من</h1>
+      </div>
+      <div class="section-title">كي</div>
+      <p>كي الناصبة للمضارع تفصل عن لا التافية بعدها بشرط ألا تسبق «كي» بـاللام، فإذا سُبقت باللام كتبت الكلمات الثلاث متصلة، نحو: سكت لكيلا أسول المناقشة. وهنا اعتبرت الهمزة متوسطة وكتبت على ياء ما قبلها مكسوراً. وكذلك لام الشرطية «إن» اللداخلة على الفعل تعتبر همزة متوسطة وترسم على ياء لأنها مكسورة (لن).</p>
+      <div class="section-title">لا</div>
+      <ul class="numbered-list">
+        <li>لا توصل «لا» النافية بين الشرطية إذا جاء الكلام بعدهما مفيداً، نحو: إلا الكلام مفيداً فالصمت أجمل.</li>
+        <li>وتوصل كذلك بأن المصدرية الناصبة للمضارع، مثل: يُستحسن ألا تسافر اليوم، وقد وصلت «لا» بـ«أن» بعد حذف نونها (طبقاً لقاعدة سابقة).</li>
+      </ul>
+      <div class="section-title">مَن</div>
+      <p>من أنواع «من» الاستفهامية والموصولة، وكلتاهما توصل بأحرف الجر: من وعن وفي قبلها، مثل: مَمَّن اقترضت المال؟ واستفدت ممَّن جرب (للموصولة)، وعمَّن نبحث؟ وعنوت عمَّن أساء إليَّ. ويلاحظ أن نون «من» و«عن» قد حُذفت (طبقاً لقاعدة سابقة) وفي كليهما حرف واحد.</p>
+      <div class="section-title">ما</div>
+      <p>تأتي «ما» اسمية أو حرفية، ولكل منهما أنواع: فالاسمية تأتي استفهامية، ونكرة، وموصولة، ومعرفة تامة، وتكرة تامة.</p>
+    </section>
+
+    <!-- CHAPTER 7 -->
+    <section class="content-section" id="ch7">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب السابع</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب السابع</span>
+        <h1 class="chapter-title">هاء التأنيث وتاؤه</h1>
+      </div>
+      <div class="section-title">هاء التأنيث</div>
+      <p>هي الهاء التي تلحق أواخر بعض الأسماء، فتكون علامة على تأنيثها وضعاً، أو للتفرقة بين الأسماء المذكرة والمؤنثة، مثل: خديجة، فاطمة، أو للتفرقة بين الأسماء المذكرة والمؤنثة، مثل: نشيطة، مرتفعة، غارقة.</p>
+      <p>أو تلحق آخر بعض جموع التكسير، بشرط ألا تنتهي مفرداتها بـهاء مفتوحة، مثل: سماعة، قضاة، غزاة، أما التاء في أصوات وأبيات وأمواتفهي من أصل الكلمة، وليست للتأنيث.</p>
+      <p>أو تلحق آخر بعض الأسماء للمبالغة، مثل: نابغة، راوية، نسابة، علامة.</p>
+      <p>وهاء التأنيث هذه تحوّرك ما قبلها، وعلامتها أن يوقف عليها بالهاء، وترسم هذه الهاء تاءً مربوطة، إلا إذا أُضيف الاسم إلى ضمير فترسم تاءً مفتوحة، مثل: إجابته، مناقشتهم، مكافأتهم.</p>
+      <div class="section-title">تاء التأنيث</div>
+      <p>هي التي يُوقف عليها بلفظها، وتكتب تاءً مفتوحة، وهي تلحق جميع أنواع الكلمة:</p>
+      <ul class="numbered-list">
+        <li>فتاحق بعض الأسماء المفردة، مثل: أخت، بنت، وهي من علامة جمع المؤنث السالم والملحق به: زهرات، صفات، أخوات، بنات، أولات، وهي في هذه الأسماء تتحرك على حسب إعراب الكلمة.</li>
+        <li>وتلحق آخر الفعل الماضي إذا كان فاعله أو نائبه مؤنثاً، نحو: صاحت الأم صراخاً أسرعت إليه، وهي في هذا الموضع ساكنة قبلها فتحة.</li>
+        <li>وتلحق أربعة أحرف هي: ثُمَّت، رُبَّت، لعلَّت، لات. أما «ثمة» الظرفية المفتوحة الثاء فإنها ترسم بالتاء المربوطة.</li>
+      </ul>
+    </section>
+
+    <!-- CHAPTER 8 -->
+    <section class="content-section" id="ch8-intro">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثامن</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثامن</span>
+        <h1 class="chapter-title">علامات الترقيم</h1>
+        <p class="chapter-desc">تعريفه وأهميته</p>
+      </div>
+      <p>الترقيم في الكتابة هو وضع رموز اصطلاحية معينة بين الجمل أو الكلمات؛ لتحقيق أغراض تتصل بعملية الإفهام من جانب الكاتب وتوجيه الفهم على القارئ، ومن هذه الأغراض: تحديد مواضع الوقف، حيث يتسامى المعنى أو جزء منه، والفصل بين أجزاء الكلام والإشارة إلى انتقال الكاتب في سياق الاستفهام، أو التعجب، أو في مقام الابتهاج، أو الاكتئاب، أو الإدهاش، وبيان ما يلجأ إليه الكاتب من تفصيل أمر عام، أو توضيح شيء مبهم.</p>
+      <div class="rule-box">
+        <p>وموضوع الترقيم يتصل اتصالاً وثيقاً بالرسم الإملائي، فكلاهما عنصر أساسي من عناصر التعبير الكتابي السليم، وكما يختلف المعنى باختلاف صورة الهمزة مثلاً في بعض الكلمات، كذلك يضطرب المعنى إذا وُضعت إحدى علامات الترقيم في غير موضعها، بأن وُضعت في غير موضعها، وأهملت علامات أخرى.</p>
+      </div>
+
+      <div class="section-title">علامات الترقيم في الكتابة العربية</div>
+      <div class="punct-grid">
+        <div class="punct-card">
+          <span class="punct-symbol">،</span>
+          <div class="punct-name">الفاصلة «الفاصلة»</div>
+          <div class="punct-desc">تستعمل لفصل بعض أجزاء الكلام عن بعض</div>
+        </div>
+        <div class="punct-card">
+          <span class="punct-symbol">؛</span>
+          <div class="punct-name">الفاصلة المنقوطة</div>
+          <div class="punct-desc">توضع بين الجمل فيقف القارئ عندها وقفة أطول قليلاً</div>
+        </div>
+        <div class="punct-card">
+          <span class="punct-symbol">.</span>
+          <div class="punct-name">النقطة أو الوقفة</div>
+          <div class="punct-desc">توضع بعد نهاية الجملة التي تم معناها</div>
+        </div>
+        <div class="punct-card">
+          <span class="punct-symbol">:</span>
+          <div class="punct-name">النقطتان</div>
+          <div class="punct-desc">تستعملان في سياق التوضيح والتبيين</div>
+        </div>
+        <div class="punct-card">
+          <span class="punct-symbol">-</span>
+          <div class="punct-name">الشرطة أو الواصلة</div>
+          <div class="punct-desc">توضع بين العدد رقماً أو لفظاً وبين المعدود</div>
+        </div>
+        <div class="punct-card">
+          <span class="punct-symbol">« »</span>
+          <div class="punct-name">التنصيص</div>
+          <div class="punct-desc">يوضع بين قوسيها كل ما ينقله الكاتب من كلام غيره</div>
+        </div>
+        <div class="punct-card">
+          <span class="punct-symbol">...</span>
+          <div class="punct-name">الحذف</div>
+          <div class="punct-desc">عندما ينقل الكاتب جملة أو فقرة ويحذف منها ما لا يحتاجه</div>
+        </div>
+        <div class="punct-card">
+          <span class="punct-symbol">( )</span>
+          <div class="punct-name">القوسان</div>
+          <div class="punct-desc">توضعان في وسط الكلام ويكتب بينهما ألفاظ غير أساسية</div>
+        </div>
+        <div class="punct-card">
+          <span class="punct-symbol">?</span>
+          <div class="punct-name">علامة الاستفهام</div>
+          <div class="punct-desc">توضع بعد الجملة الاستفهامية سواء أكانت فيها أداة استفهام أم لا</div>
+        </div>
+        <div class="punct-card">
+          <span class="punct-symbol">!</span>
+          <div class="punct-name">علامة التأثر</div>
+          <div class="punct-desc">توضع بعد الجمل التي تعبر عن الانفعالات النفسية كالتعجب والفرح والحزن</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="ch8-1">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثامن <span>›</span> الفاصلة</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثامن</span>
+        <h1 class="chapter-title">الفاصلة والفاصلة المنقوطة</h1>
+      </div>
+      <div class="section-title">١ - الفاصلة (،)</div>
+      <p>وتسمى أيضاً «الفاصلة»، وتستعمل لفصل بعض أجزاء الكلام عن بعض، وفيما يأتي مواضعها الرئيسية:</p>
+      <ol class="alpha-list">
+        <li><span class="label">أ</span>توضع بين الجمل التي يتكون مجموعها كلاماً تاماً في معنى معين، مثل: إمداد الريف بالنور السكهربائي فيه فوائد كثيرة، فهو يساعد على حفظ الأمن، ورفع مستوى المعيشة في القرى، ويشجع على إنشاء المصانع الريفية، ويحدّ من هجرة الريفيين إلى المدن.</li>
+        <li><span class="label">ب</span>وتوضع بين أنواع الشيء وأقسامه، مثل: أنواع المادة ثلاثة: أجسام صلبة، وأجسام سائلة، وأجسام غازية.</li>
+        <li><span class="label">جـ</span>وبين الكلمات المفردة المرتبطة بكلمات أخرى تشابهها الجمل في طولها.</li>
+        <li><span class="label">د</span>وبعد لفظ المنادى، مثل: يا علي، حلّ موعد سفرك.</li>
+      </ol>
+      <div class="section-title">٢ - الفاصلة المنقوطة (؛)</div>
+      <p>وتوضع بين الجمل، فيقف القارئ عندها وقفة أطول قليلاً من سكتة الفاصلة. وأشهر مواضع استعمالها ثلاثة:</p>
+      <ol class="alpha-list">
+        <li><span class="label">أ</span>أن توضع بين جملتين تكون ثانيتهما سبباً في الأولى، مثل: تقد غامر بماله كله في مشروعات لم يُحكم لها؛ فتبدد هذا المال.</li>
+        <li><span class="label">ب</span>أن توضع بين جملتين تكون ثانيتهما سبباً للأولى، مثل: اغتر الفريق بقوته، واعتمد على ماضيه وتهاون في كفاحه؛ ولهذا خسر المعركة.</li>
+        <li><span class="label">جـ</span>أن توضع بين جمل طويلة بها فاصلات، مثل: كل فرد في الأمة محجند لمعركة المصير: الفلاح في حقله، والعامل في مصنعه، والطالب في معهده، والموظف في ديوانه.</li>
+      </ol>
+    </section>
+
+    <section class="content-section" id="ch8-2">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثامن <span>›</span> النقطة والنقطتان</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثامن</span>
+        <h1 class="chapter-title">النقطة (.) والنقطتان (:)</h1>
+      </div>
+      <div class="section-title">٣ - النقطة (.)</div>
+      <p>وتسمى «الوقفة»، وهي توضع بعد نهاية الجملة التي تم معناها واستوفت كل مقوماتها، بحيث تلاحظ أن الجملة التالية تطرق معنى جديداً، غير ما عرضته الجملة السابقة، مثل:</p>
+      <div class="example-line">قال علي بن أبي طالب: أول عرض الحكيم عن حلم الناس أنصاره. وحدَّ الحلم ضبط النفس عند هيجان الغضب. وأسباب الحلم الباعثة على ضبط النفس كثيرة لا تعجز المرء.</div>
+      <div class="section-title">٤ - النقطتان (:)</div>
+      <p>تستعملان في سياق التوضيح والتبيين، ومن مواضع استعمالها:</p>
+      <ol class="alpha-list">
+        <li><span class="label">أ</span>أنهما توضعان بين لفظ القول والكلام المقول، أو ما يشابهه في المعنى، مثل: «قال معاوية لإياس بن معاوية: ما فيك عيب إلا كثرة الكلام. فقال: لا؟ قالوا: فالزيادة من الخير، فقال: قيل لإياس: في الشرق الأوسط فقالوا: فالزيادة خير».</li>
+        <li><span class="label">ب</span>وتوصمان بين أنواع الشيء وأقسامه، مثل: أنواع الخط الهندسي ثلاثة: مستقيم، ومنكسر، ومنحن.</li>
+        <li><span class="label">جـ</span>وتوصمان بين الكلام الذي يعرض لتوضيح مساقات سابقة، مثل: التوعية الصحية: ترشد الناس إلى اتباع الأساليب السليمة في التداوي، وتزيدهم بضرورة التردد على الأطباء والمستشفيات.</li>
+        <li><span class="label">د</span>وقبل الأمثلة التي تساق لتوضيح فائدة أو حكم، مثل: تحذف نون المثنى عند إضافته، مثل: في جسم الإنسان بعض المعادن: كالحديد، والفسفور، والكبريت.</li>
+      </ol>
+    </section>
+
+    <section class="content-section" id="ch8-3">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثامن <span>›</span> الشرطة والقوسان</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثامن</span>
+        <h1 class="chapter-title">الشرطة (-) والقوسان ( )</h1>
+      </div>
+      <div class="section-title">٥ - الشرطة (-)</div>
+      <p>وتسمى أيضاً «الواصلة»، وأكثر ما تستعمل في موضعين:</p>
+      <ol class="alpha-list">
+        <li><span class="label">أ</span>توضع بين العدد رقماً أو لفظاً وبين المعدود، مثل: للكلام شروط لا يسلم المتكلم من الزلل إلا بها: أولاً - أن يكون للكلام داعٍ يدعو إليه. ثانياً - أن يأتي في موضعه، ويتوخى به إصابة فرصته.</li>
+        <li><span class="label">ب</span>وبين الركن الأول المذكور سابقاً والركن الثاني الذي يأتي بعده تنبيه؛ فيقوم الشرطة مقام الإشارة إلى المبتدأ، وتكون جملتان طويلتان بين الركن الأول والركن الثاني؛ فيدور القارئ بعيراء لبعدها عن ما قبلها.</li>
+      </ol>
+      <div class="section-title">١٠ - القوسان ( )</div>
+      <p>توضعان في وسط الكلام، ويكتب بينهما الألفاظ التي ليست من الأركان الأساسية لهذا الكلام، مثل: الجمل الاعتراضية، والتفسير، والأحوال، وغير ذلك، ما يقطع توالي الأركان الأساسية في الجملة الواحدة، أو تعاقب الجملتين المرتبطتين في المعنى.</p>
+      <p>مثال الاعتراض بالدعاء: سمع رسول الله (صلى الله عليه وسلم) رجلاً يقول: «الشحيح أعذرمن الظالم»، فقال: «لعن الله الشحيح، ولعن الظالم».</p>
+      <p>ومثال الاعتراض بالشرط: شبابك (إن لم تنفقه في مجدك، وترقق ذكرك) لا خير فيه.</p>
+    </section>
+
+    <section class="content-section" id="ch8-4">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثامن <span>›</span> علامات أخرى</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثامن</span>
+        <h1 class="chapter-title">علامات التنصيص والحذف والاستفهام والتأثر</h1>
+      </div>
+      <div class="section-title">٨ - علامة التنصيص «» </div>
+      <p>يوضع بين قوسيها المزدوجتين كل ما ينقله الكاتب من كلام غيره ماثراً نصه وصدقاً أمانة، للاستشهاد به في موضوع البحوث أو لقراءة ما قاله في ذلك المجال نفسه، أو للاعتزاز به، أو لمناقشته ومناقشة حقائقه والرد عليها.</p>
+      <p>وتستعمل علامة التنصيص أيضاً في الشعر إذا ضمَّن الشاعر قصيدته بيتاً أو أكثر من قصيدة شاعر آخر، فيوضع هذا البيت بين علامة التنصيص، دلالة على أنه من قصيدته في الوزن والقافية ولكنه لاستشهاد آخر.</p>
+      <div class="section-title">٩ - علامة الحذف (...)</div>
+      <p>عندما ينقل الكاتب جملة أو فقرة أو أكثر من كلام غيره للاستشهاد بها، أو في مناقشة فكرة، أو في تقرير ما يريدون من حقائق، ويبثّها بعد الاكتفاء بالكلام المتصل بها بيانياً، ويكتب مكانها علامة الحذف فتكون.</p>
+      <div class="section-title">٦ - علامة الاستفهام (?)</div>
+      <p>توضع بعد الجملة الاستفهامية، سواء أكانت أداة الاستفهام مذكورة في الجملة، أم محذوفة قيتاً منها، مثل:</p>
+      <div class="example-line">أهذا كتابك؟ مَن عدت من السفر؟ أبن يعمل أخوك؟ أي الدول فازت بكأس العالم في كرة القدم؟ من يظل فريقها؟</div>
+      <div class="section-title">٧ - علامة التأثر (!)</div>
+      <p>توضع بعد الجملة التي تعبر عن الانفعالات النفسية، كالتعجب، والفرح، والحزن، والدعاء، والدهشة، والاستغاثة، ونحو ذلك، مثل:</p>
+      <div class="example-line">ما أقصى الطريب! لئن الجمال الخضرة فوق الربا! لقد أعدنا بناء المسلحة! يتبدد في الهواء أصوات الداعين إلى السلام! فاجهام! لا نحتمل أن تتقتل الأم طفلها الإيالاعاعين! الويل للصهيونيين!</div>
+    </section>
+
+    <section class="content-section" id="ch8-5">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب الثامن <span>›</span> تدريبات</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب الثامن</span>
+        <h1 class="chapter-title">تدريبات على علامات الترقيم</h1>
+      </div>
+      <p>نعرض فيما يلي ثلاث قطع شرية: الأولى – استخدمت فيها علامات الترقيم؛ والغرض منها أن يقف القارئ عند كل علامة، ويفكر في القاعدة التي سوّغت وضعها في هذا الموضع. والثانية – لم تكتب فيها علامات الترقيم، وتُرك الأرقام التي حلّت علامات الترقيم بدلها، وبعد ذكر العلامات وضع الطالب يقف عند كل رقم ويفكر في العلامة الترقيم المناسبة التي توضع في هذا المكان، ويقابل بين ما وصل إليه من قواعد وما شرحناه. والثالثة – لم تكتب فيها علامات الترقيم، وتركنا أماكنها خالية من الأرقام؛ فعلى الطالب أن يضع العلامات المناسبة في الأماكن المشروحة، مستعيناً بالقواعد التي شرحناها.</p>
+
+      <div class="section-title">القطعة الأولى</div>
+      <div class="rule-box">
+        <p style="font-family:'Amiri', serif; line-height:2.2; font-size:1.05rem;">من شجاعة علي بن أبي طالب: كان له في الحرب مواقف مشهورة، يضرب بها الأمثال: فهو الشجاع الذي ما فرَّ قط، ولا ارتاع من كتيبة، ولا بارز أحداً إلا قتله. ولا دعا إلى المبارزة إلا لاستريح الناس من الحرب المقاتلين، وتسريح المتقاتلين، وإلقاء السلاح، والمودة إلى المجادلة باللسان في أمر الإطلاق. قال له عمرو: «لقد أنصفك»، فقال معاوية: «ماغشّتني منذ نصيحتي إلا اليوم؟ أتأمرني بمبارزة أبي الحسن، وأنت تعلم أنه الشجاع الطارق؟ أراك أصلمت في إمارة الشام في معدى بعد!»</p>
+        <p style="font-family:'Amiri', serif; line-height:2.2; font-size:1.05rem;">وقد شهد الغزوات كلها مع النبي (صلى الله عليه وسلم) إلا غزوة تبوك، فقد خلفه على أهله، حين خرج الروم لقتال جيش جرار... وأبلى في نصرة رسول الله ملأ يله الله.</p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 9 -->
+    <section class="content-section" id="ch9">
+      <div class="breadcrumb"><a onclick="showSection('cover')">الرئيسية</a><span>›</span> الباب التاسع</div>
+      <div class="chapter-header">
+        <span class="chapter-num">الباب التاسع</span>
+        <h1 class="chapter-title">قواعد الإملاء على بساط البحث</h1>
+      </div>
+      <p>نودّ في هذا الباب أن نقف أمام بعض القواعد الإملائية التي شرحنا في الأبواب السابقة، وقفة تأمل وبحث ومناقشة، يشجعنا على ذلك عدة أمور، منها:</p>
+      <ul class="numbered-list">
+        <li>أن هذه القواعد ليست موضع اتفاق بين العلماء قديماً وحديثاً، ومن الخير مناقشة آرائهم المتضاربة، قد تسفرعن حسم الخلاف، وتيسير الكتابة على أصول يتفق عليها.</li>
+        <li>أن هذه الخلافات التي نراها في الرسم الإملائي، كأنها تنادي بأن الكلمة الأخيرة لم تقل بعد تنقيح القواعد الإملائية وتهذيبها. وأننا في هذا المجال بحاجة إلى أن تتفرغ له هيئة علمية تنظر في موضع الرضا والتسالم من قرّاء العربية وكتابها.</li>
+        <li>أن هذه الخلافات كانت مدعاة إلى كثير من الحيرة والاضطراب، ولكنها - كذلك - قد تكون لنا فيها منيبة، توجّهنا إلى العمل على تيسير القواعد الإملائية وتهذيبها.</li>
+      </ul>
+
+      <div class="section-title">رسم الهمزة - قضايا مثارة للبحث</div>
+      <div class="subsection-title">الهمزة في أول الكلمة</div>
+      <p>المقرر في القواعد الإملائية أن همزة القطع ترسم الألف فوقها همزة مفتوحة، وليس من شك في أن اطراد القواعد أمر محمود، وتجنّب الشذوذ وحذف المستثنيات أو التقليل منها أمر مرغوب، وكذلك تيسير رسم الكلمات عليها بحيث يكون الرسم مصوّراً للنطق ما أمكن.</p>
+      <div class="subsection-title">الهمزة في وسط الكلمة</div>
+      <p>مجال الخلاف في رسم هذه الهمزة مجال واسع، وتصطرع فيه الحجج؛ يشتدّ في المزايدة بالمزايدة علي قواعد بعض النحاة، والتصطرع فيه الرأي الاستنباطي أو الرأي التقليدي. وكتابها بعض العلماء الإملاء قد يقولون قولاً يختلف بعضه مع ما قاله زملاؤهم.</p>
+
+      <div class="section-title">المبادئ التي تستند إليها مناقشة قواعد الإملاء</div>
+      <p>على أن أننا في هذه المناقشة العلمية لقواعد الإملاء سنلتزم عدة مبادئ لن نحيد عنها؛ توقياً للإسراف والشطط، ومن هذه المبادئ:</p>
+      <ul class="numbered-list">
+        <li>الإبقاء على رسم الإملاء كما هو رسم الصحف، كما هو دون تغيير، ولكننا - من الوجهة التربوية - نطرح هذا السؤال، ونترك الإجابة عنه للمتخصصين بوزارة التربية والتعليم.</li>
+        <li>ألا نقترح صوراً جديدة للرسم الإملائي، نبتعد بها كثيراً عن الصور المألوفة في الطباعة والكتابة، بل حرصنا على أن يظل في يد القارئ مفتاح القراءة الميسرة للتراث المطبوع.</li>
+        <li>أني أفقت من القواعد الاستنباطية متناهباً عليها الاطراد والشمول، وقليل فيه الشذوذ والمستثنيات.</li>
+        <li>أني وسّعت الدائرة التي تستأنس فيها قواعد الإملاء بالقواعد النحوية والصرفية.</li>
+        <li>أن نسترشد فيها بآراء الأئمة السابقين، ولا نقفل الأسس التي استندوا إليها من بعض القواعد الإملائية ببعض القواعد الصرفية والنحوية.</li>
+        <li>ألا نقتصر مناقشاتنا على بعض القواعد؛ لتكون القواعد مجرد أمثلة، وأن ندعو المدرسين وأعلام اللغة إلى أن يتابعوا هذا الجهد في سمعة واستيعاب؛ ليثمروا جهودهم ويشاركونا في بثّ الهمم، وتحريك الجهود الجادة الخالصة، لعلاج مشكلة الإملاء وتهذيب قواعده، بأي وسيلة من وسائل القصيص والمناقشة والمدارسة، في لجنة معينة، أو ندوة حرة، أو مؤتمر واسع، والله ولي التوفيق.</li>
+      </ul>
+
+      <div class="section-title">كلمة أخيرة</div>
+      <div class="highlight-text">والحمد لله الذي هدانا لهذا، وما كنا لنهتدي لولا أن هدانا الله.</div>
+    </section>
+
+    <!-- FOOTER shared -->
+    <div class="content-footer" id="pageFooter">
+      <p>الإملاء والترقيم في الكتابة العربية | تأليف: عبد العليم إبراهيم | إعداد: جابر مشابط</p>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  const sections = [
+    'cover','intro','ch1-1','ch1-2','ch1-3','ch1-4','ch1-5','ch1-6','ch1-7','ch1-8',
+    'ch2-intro','ch2-1','ch2-2','ch2-3','ch2-4','ch2-5','ch2-6','ch2-7',
+    'ch3-1','ch3-2','ch3-3','ch3-4',
+    'ch4-1','ch4-2','ch4-3',
+    'ch5-1','ch5-2',
+    'ch6-1','ch6-2',
+    'ch7',
+    'ch8-intro','ch8-1','ch8-2','ch8-3','ch8-4','ch8-5',
+    'ch9'
+  ];
+
+  function showSection(id) {
+    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    // Close sidebar on mobile
+    if (window.innerWidth <= 700) {
+      document.getElementById('sidebar').classList.remove('open');
+    }
+  }
+
+  function setActive(btn) {
+    document.querySelectorAll('.nav-chapter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function toggleSub(btn) {
+    const sub = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    btn.classList.toggle('open');
+    if (sub && sub.classList.contains('nav-sub')) {
+      sub.classList.toggle('open');
+    }
+  }
+
+  document.getElementById('toggleSidebar').addEventListener('click', function() {
+    document.getElementById('sidebar').classList.toggle('open');
+  });
+
+  // Make nav sub links set active state
+  document.querySelectorAll('.nav-sub a').forEach(link => {
+    link.addEventListener('click', function() {
+      document.querySelectorAll('.nav-sub a').forEach(l => l.style.fontWeight = '');
+      this.style.fontWeight = '700';
+      this.style.color = 'var(--gold)';
+    });
+  });
+</script>
+</body>
+</html>
